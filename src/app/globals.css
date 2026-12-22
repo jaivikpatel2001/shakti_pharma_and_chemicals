@@ -1,26 +1,337 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* The page theme only: a dark patch inside a light page (the header over the film) does not count. */
+@custom-variant dark (&:where(html[data-theme="dark"] *));
+/* The hero plays as a film. Off without JavaScript, with reduced motion and with data saver: see layout.tsx. */
+@custom-variant film (&:where(html[data-film] *));
+/* Scroll choreography runs only on wide screens with motion allowed. */
+@custom-variant stage {
+  @media (min-width: 64rem) and (min-height: 38rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Three page tones come from the logo's three colourways: paper, deep (navy) and field (teal). */
+[data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff;
+  --mist: #f3f6f7;
+  --ink: #0c2843;
+  --muted: #4a5d70;
+  --rule: #d5dce2;
+  --control: #7a889b;
+  --action: #00776c;
+  --action-hover: #005f56;
+  --on-action: #ffffff;
+  --land: #c6d1da;
+  --deep: #0c2843;
+  --deep-rule: #33506c;
+  --field: #00a494;
+  --on-field: #0c2843;
+  --foot: #071726;
+  --logo-ink: #0c2843;
+  --logo-teal: #00a494;
+  --logo-rule: #939eb1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #071726;
+  --mist: #0c2235;
+  --ink: #e9eff3;
+  --muted: #9db0c1;
+  --rule: #213a50;
+  --control: #5b7086;
+  --action: #3cc9b9;
+  --action-hover: #6fdccf;
+  --on-action: #071726;
+  --land: #2a4763;
+  --deep: #0f3050;
+  --deep-rule: #37587a;
+  --field: #0a4f4b;
+  --on-field: #e9eff3;
+  --foot: #040e18;
+  --logo-ink: #ffffff;
+  --logo-teal: #ffffff;
+  --logo-rule: #ffffff;
+}
+
+:root {
+  --header: 5rem;
+  --hero-top: calc(var(--header) + clamp(1.25rem, 5svh, 3rem));
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --cut: clamp(3.5rem, 11vw, 10rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-control: var(--control);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-on-action: var(--on-action);
+  --color-land: var(--land);
+  --color-deep: var(--deep);
+  --color-deep-rule: var(--deep-rule);
+  --color-on-deep: #ffffff;
+  --color-deep-muted: #b3c2d0;
+  --color-deep-action: #3cc9b9;
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-foot: var(--foot);
+  --color-brand-teal: #00a494;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --ease-out: var(--ease);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  [id] {
+    scroll-margin-top: 4rem;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  /* Teal focus rings disappear on navy and teal grounds. */
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: currentColor;
+  }
+  ::selection {
+    background: #00a494;
+    color: #0c2843;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(100% - 2 * var(--gutter), 90rem);
+    margin-inline: auto;
+  }
+  .section {
+    padding-block: clamp(4.5rem, 10vw, 10rem);
+  }
+  .display {
+    font-size: clamp(2rem, 0.8rem + 6.6vw, 6.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    font-weight: 620;
+    font-stretch: 108%;
+  }
+  .opening {
+    font-size: clamp(2rem, min(0.8rem + 5vw, 10svh), 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    font-weight: 620;
+    font-stretch: 108%;
+  }
+  .title {
+    font-size: clamp(2.125rem, 1.2rem + 3.4vw, 4.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.028em;
+    font-weight: 600;
+    font-stretch: 106%;
+  }
+  .statement {
+    font-size: clamp(1.625rem, 1rem + 2.3vw, 3.25rem);
+    line-height: 1.14;
+    letter-spacing: -0.022em;
+    font-weight: 500;
+  }
+  .subhead {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+    font-weight: 600;
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.4375rem);
+    line-height: 1.45;
+  }
+  /* The one shape the site owns: the quarter-round cut on the logo's S, P and C. */
+  .cut {
+    border-bottom-right-radius: var(--cut);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.375rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 200ms,
+      border-color 200ms,
+      color 200ms,
+      transform 200ms;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--action);
+    color: var(--on-action);
+  }
+  .btn-primary:hover {
+    background: var(--action-hover);
+  }
+  .btn-line {
+    border-color: var(--control);
+  }
+  .btn-line:hover {
+    border-color: var(--ink);
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-thickness 200ms;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Hero headline: CSS only, so the largest text never waits for JavaScript. */
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  .line > span {
+    display: block;
+    animation: rise 1000ms var(--ease) both;
+  }
+  .line:nth-child(2) > span {
+    animation-delay: 90ms;
+  }
+  /* Clears a space for text on the pale crystal scenes. Same colour as the crystal face the film ends on. */
+  .scrim {
+    background: linear-gradient(to bottom, #dbe4ea 34%, rgb(219 228 234 / 0) 62%);
+  }
+  @media (min-width: 40rem) and (min-aspect-ratio: 1/1) {
+    .scrim {
+      background: linear-gradient(to right, #dbe4ea 46%, rgb(219 228 234 / 0) 84%);
+    }
+  }
+  @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+    .scrim {
+      background: linear-gradient(to right, #dbe4ea 26%, rgb(219 228 234 / 0) 68%);
+    }
+  }
+  /* A phone held sideways has no empty sky for the headline, so the range fades out behind it. */
+  @media (max-height: 30rem) and (min-aspect-ratio: 1/1) {
+    .opening-veil {
+      isolation: isolate;
+    }
+    .opening-veil::before {
+      position: absolute;
+      inset: 0 calc(-1 * var(--gutter)) auto;
+      z-index: -1;
+      height: 100lvh;
+      background: linear-gradient(to right, #0c2843 48%, rgb(12 40 67 / 0) 86%);
+      content: "";
+    }
+  }
+
+  /* Lottie files keep their own colours; here every one is drawn in the site's. */
+  .loop path[stroke] {
+    stroke: currentColor;
+  }
+  .loop path[fill] {
+    fill: currentColor;
+  }
+  .preloader {
+    display: none;
+  }
+  /* The page arrives the way the hero moves: straight ahead. The delayed animation is the 3 second limit. */
+  [data-loading] .preloader {
+    display: grid;
+    animation: lift 1ms 3s forwards;
+    transition: opacity 500ms var(--ease);
+  }
+  [data-loading] .preloader > * {
+    transition: transform 600ms var(--ease);
+  }
+  [data-loading="done"] .preloader {
+    opacity: 0;
+  }
+  [data-loading="done"] .preloader > * {
+    transform: scale(1.5);
+  }
+
+  .map-land {
+    background: var(--land);
+    mask: url("/images/world.svg") center / 100% 100% no-repeat;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes lift {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Photographs settle into their frame as they scroll in. No JavaScript; older browsers just show the photo. */
+  @supports (animation-timeline: view()) {
+    .settle {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

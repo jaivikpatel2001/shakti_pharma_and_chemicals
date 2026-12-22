@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Shakti Pharma & Chemicals website
 
-## Getting Started
+Corporate website for a pharmaceutical raw-material manufacturer. Phase 1 is the homepage; other pages start after the client approves it.
 
-First, run the development server:
+## Run it
+
+Needs Node 20.9 or newer.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Copy `.env.example` to `.env.local` to set the public address.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build, with type checking |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npm run check:content` | Lists every fact, photo and page still missing. Fails until the list is empty |
+| `npm run check:scale` | Checks the arithmetic behind the ruler in the hero |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Where to change things
 
-## Learn More
+| To change | Edit |
+| --- | --- |
+| Homepage text, figures, photos | `src/content/home.ts` |
+| Email, phone, WhatsApp, address, social links | `src/config/site.ts` |
+| Menus and links to future pages | `src/config/navigation.ts` |
+| Colours, type sizes, spacing | `src/app/globals.css` |
 
-To learn more about Next.js, take a look at the following resources:
+## Documentation
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Homepage image prompts](docs/homepage-image-prompts.md). **Start here to make the images**
+- [Asset generation guide](docs/asset-generation-guide.md), everything including the hero clips
+- [Version 2 proposal](docs/creative-proposal.md), approved
+- [Looping animations](docs/animations.md), the preloader and the ripple
+- [Hero film: from pictures to frames](asset-source/render/README.md)
+- [Architecture](docs/architecture.md)
+- [Design system](docs/design-system.md)
+- [Component guidelines](docs/component-guidelines.md)
+- [Animation guidelines](docs/animation-guidelines.md)
+- [Content guidelines](docs/content-guidelines.md)
+- [Development plan](docs/development-plan.md)
+- [Deployment](docs/deployment.md)
+- [Work log](docs/done.md)
