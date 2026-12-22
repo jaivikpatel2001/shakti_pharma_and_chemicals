@@ -39,7 +39,7 @@ This is a judgement from the sitemap and the four journeys in [seo-implementatio
 | Property | Value |
 | --- | --- |
 | Shown | Below 1024px. From 1024 to 1279px the header keeps its menu button, and from 1280px the full menu shows |
-| Header below 1024px | Logo and theme switch only. Its menu button goes, so there are never two |
+| Header below 1024px | Logo, voice button and theme switch only. Its menu button goes, so there are never two |
 | Position | Floating, 12px from the sides, 12px above the safe area |
 | Size | 64px high, at most 28rem wide, centred on tablets |
 | Shape | 20px corners. Not a full pill, so it sits closer to the logo's own curve |

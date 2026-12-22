@@ -6,7 +6,7 @@
 | --- | --- |
 | Host | Vercel, project `shakti-pharma`, free plan |
 | Code | GitHub, `jaivikpatel2001/shakti_pharma_and_chemicals` |
-| Staging | https://shakti-pharma-git-staging-jaivik01092001s-projects.vercel.app, behind a Vercel login |
+| Staging | https://shakti-pharma-git-staging-jaivik01092001s-projects.vercel.app, open to everyone who has the address |
 | Live website | Not published. Comes from `main` |
 | Domain | None yet |
 

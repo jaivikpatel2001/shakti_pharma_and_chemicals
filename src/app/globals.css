@@ -511,7 +511,7 @@
     height: auto;
   }
 
-  /* The 404 and offline pages keep only the logo and the theme switch. Next hides earlier pages with inline styles, so skip those. */
+  /* The 404 and offline pages keep only the logo, the voice button and the theme switch. Next hides earlier pages with inline styles, so skip those. */
   html:has([data-lost]:not([style*="none"])) :is(header nav, header .btn, header [aria-label="Open menu"], .bottom-bar, .chat, .consent) {
     display: none !important;
   }

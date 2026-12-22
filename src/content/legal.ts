@@ -14,7 +14,7 @@ export const privacy: Legal = {
             "If you allow it, Google Analytics counts which pages are read and which contact links are used. It sets cookies and sends this to Google, never your name, email address or message. If you say no, it does not load. You can change your answer with \"Analytics choice\" at the bottom of every page.",
           ]
         : ["The website has no accounts, no advertising and no visitor tracking. It sets no cookies."] },
-    { title: "What stays in your browser", body: ["Your browser remembers your choice of theme, pointer and analytics. It also keeps the pages you opened, so they still work without a connection. All of this is stored on your device and is not sent to us. You can remove it by clearing the data for this website."] },
+    { title: "What stays in your browser", body: ["Your browser remembers your choice of theme, pointer, welcome message and analytics. It also keeps the pages you opened, so they still work without a connection. All of this is stored on your device and is not sent to us. You can remove it by clearing the data for this website."] },
     {
       title: "When you contact us",
       body: [

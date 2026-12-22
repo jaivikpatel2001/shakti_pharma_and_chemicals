@@ -2,6 +2,19 @@
 
 Newest first. Times are India Standard Time. Add an entry after every significant milestone.
 
+## 2026-12-23 00:30: Welcome voice, and staging opens without a login
+
+**Completed**
+- A spoken greeting on the first click after the site opens, with a speaker button in the header to stop or replay it. How it behaves: [interaction guidelines](interaction-guidelines.md#9-welcome-voice).
+- Vercel's login page switched off, so a client can open staging directly.
+
+**Why the first deployment failed**
+- Vercel treats the first build of a new project as the live website. The live website has no settings yet, so our own check stopped the build. The second one, built as Preview, succeeded.
+
+**Decisions**
+- The voice plays after every opening and refresh, like the preloader, not once per visit.
+- Staging is open to everyone who has the address.
+
 ## 2026-12-23 00:30: Only the homepage is open, and staging is set up
 
 **Completed**
@@ -226,7 +239,7 @@ The client brief changed to a cinematic, scroll-driven homepage. This entry cove
 - [ ] Where the contact form should deliver enquiries
 - [ ] Wave 2 images for the other pages
 - [ ] Checks on real phones, Safari, Firefox and a screen reader
-- [ ] Welcome sound: the MP3 is still to come. Browsers play it only after the visitor's first click or tap
+- [ ] Check that the ElevenLabs plan behind the welcome voice allows business use
 - [ ] Domain, and the Pro plan on Vercel before launch
 - [ ] Decide whether the GitHub repository should be private
 - [ ] Open the other pages one by one as their facts and photos arrive

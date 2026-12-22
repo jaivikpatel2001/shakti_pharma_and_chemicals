@@ -8,12 +8,9 @@ It always shows the newest version of the `staging` branch.
 
 ## Who can open it
 
-Vercel asks for a login. Only the owner of the Vercel account gets in directly. There are two ways to let a client in:
+**Everyone who has the address, without an account.** Vercel's login page was switched off on 23 December 2026. Search engines are still told to stay out.
 
-| Way | How | Good to know |
-| --- | --- | --- |
-| **Shareable link** (recommended) | On Vercel, open the staging deployment, choose **Share**, set access to "Anyone with the link", copy the link | The client needs no account. The free plan allows one such link for the whole account. You can withdraw it at any time |
-| Switch the login off | **Settings**, **Deployment Protection**, **Vercel Authentication** | Anyone who guesses the address can open it. Search engines are still told to stay out |
+To close staging again: on Vercel, open **Settings**, **Deployment Protection**, switch **Vercel Authentication** on and save. A client can then get in only with a shareable link: open the staging deployment, choose **Share**, set access to "Anyone with the link". The free plan allows one such link for the whole account.
 
 A password for staging needs the paid plan and an extra fee.
 
@@ -41,6 +38,6 @@ Ask for one list of comments per round. It is quicker for both sides.
 
 ## Show one page to the client before it is public
 
-Make a branch such as `preview/quality`, set that page to `true` there, and push it. Vercel gives it its own protected address, and staging stays as it is.
+Make a branch such as `preview/quality`, set that page to `true` there, and push it. Vercel gives it its own address, open to everyone who has it, and staging stays as it is.
 
 Vercel builds only `staging` at the moment. For this, first change the rule in [deployment.md](deployment.md#settings-on-vercel).

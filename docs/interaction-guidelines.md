@@ -1,6 +1,6 @@
 # Interaction guidelines
 
-**Status: built and tested on 22 December 2026.** This page covers the pointer, click effects, buttons, preloader and the 404 page.
+**Status: built and tested on 22 December 2026.** This page covers the pointer, click effects, buttons, preloader, the 404 page and the welcome voice.
 
 One idea holds it together: **everything small on this site is made of atoms and bonds.** The preloader builds a molecule, a click leaves one, and the 404 page has lost a piece of one. They share one drawing engine, one set of colours and one kind of movement.
 
@@ -186,7 +186,7 @@ Left alone, the atom finds its own way back after 12 seconds.
 
 | Point | How it works |
 | --- | --- |
-| Header | Logo and theme switch only. The phone bar and the WhatsApp button are hidden too, so nothing covers the search |
+| Header | Logo, voice button and theme switch only. The phone bar and the WhatsApp button are hidden too, so nothing covers the search |
 | Search | The same matching as the product list, with results under the field |
 | Without a mouse | A button, "Put the atom back", does the same for keyboards and screen readers |
 | Reduced motion | A still picture of the open ring |
@@ -227,3 +227,19 @@ The brief suggests eight files. The site needs five, because each effect is a fe
 | Loading them, and the footer switch | `components/interactions/Interactions.tsx` |
 
 Both interactions switch off with one line in the page layout.
+
+## 9. Welcome voice
+
+A six second greeting, `public/audio/welcome.mp3`, played by `components/common/WelcomeVoice.tsx`.
+
+**It cannot start before the visitor's first click or tap.** Chrome, Safari and most other browsers block sound until then, and no website can switch that off. Scrolling does not count as a click.
+
+| Moment | What happens |
+| --- | --- |
+| The site opens or is refreshed | It tries to play. A few browsers allow it |
+| The browser refuses | It plays on the first click or tap anywhere on the page |
+| That click opens WhatsApp, the phone or email | It waits for the next click |
+| The visitor moves to another page | It keeps talking and does not start again |
+| The visitor presses the speaker while it talks | It stops, and stays silent on later visits |
+| The visitor presses the speaker again | It plays, and greets on later visits again |
+| The visitor saves data | It plays only from the speaker button |

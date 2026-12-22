@@ -24,7 +24,7 @@ src/
   proxy.ts        Answers 404 for unknown products and articles before the page starts
   app/            Routes, layout, global CSS, icons, manifest, robots, sitemap, 404, offline
   components/
-    common/       Header, Footer, MobileNav, MenuSheet, Logo, PageHero, NextStep, Sky, ThemeToggle, WhatsAppButton, ScrollToTop, Analytics
+    common/       Header, Footer, MobileNav, MenuSheet, Logo, PageHero, NextStep, Sky, ThemeToggle, WelcomeVoice, WhatsAppButton, ScrollToTop, Analytics
     ui/           Photo, SampleNote, Crumbs, Formula, QuickSearch
     interactions/ Cursor, ClickEffects, and Interactions, which loads both
     feedback/     LostAtom, the 404 molecule
@@ -45,6 +45,7 @@ public/icons/     App icons
 public/images/    world.svg (Natural Earth outline, public domain), hero frames and stills
 public/data/      Crystal data for paracetamol and the click effects (Crystallography Open Database, CC0)
 public/animations/  Lottie files
+public/audio/     The welcome voice
 asset-source/     Not published: film renderer, layout pictures, full-size originals of the generated images
 ```
 

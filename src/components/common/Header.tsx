@@ -12,6 +12,7 @@ import { useScrolledPast } from "@/lib/useScrolledPast";
 import { Logo } from "./Logo";
 import { openMenu } from "./MenuSheet";
 import { ThemeToggle } from "./ThemeToggle";
+import { WelcomeVoice } from "./WelcomeVoice";
 
 type Props = { navigation: NavItem[] };
 
@@ -126,7 +127,10 @@ function Bar({ path, navigation }: Props & { path: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          <div className="flex">
+            <WelcomeVoice />
+            <ThemeToggle />
+          </div>
           <Link href="/contact" className="btn btn-primary hidden min-h-11 py-2 text-[0.9375rem] lg:inline-flex">
             Request a quote
           </Link>
