@@ -2,7 +2,7 @@
 
 Staging is the place where the client looks at the website before the public does.
 
-**Address:** https://shakti-pharma-git-staging-jaivik01092001s-projects.vercel.app
+**Address:** https://shaktipharma.vercel.app
 
 It always shows the newest version of the `staging` branch.
 

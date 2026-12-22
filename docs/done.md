@@ -7,6 +7,7 @@ Newest first. Times are India Standard Time. Add an entry after every significan
 **Completed**
 - A spoken greeting on the first click after the site opens, with a speaker button in the header to stop or replay it. How it behaves: [interaction guidelines](interaction-guidelines.md#9-welcome-voice).
 - Vercel's login page switched off, so a client can open staging directly.
+- A short staging address: https://shaktipharma.vercel.app. The long one still works.
 
 **Why the first deployment failed**
 - Vercel treats the first build of a new project as the live website. The live website has no settings yet, so our own check stopped the build. The second one, built as Preview, succeeded.
