@@ -1,23 +1,18 @@
 # Development plan
 
-> **Version 2 was approved on 22 December 2026.** Everything that needs no new pictures is built. The rest waits for the images in [asset-generation-guide.md](asset-generation-guide.md). The direction is in [creative-proposal.md](creative-proposal.md).
+> **State on 22 December 2026:** every page is built, and 26 of the 27 homepage images are made. The briefs for interactions, app, phone navigation, search, page switches and environments are built too. **Only the homepage is open to visitors. The other pages show "coming soon" until they are switched on.** Company facts and real photos are still open.
 
 ## Phase 1: homepage
 
-Header, footer, WhatsApp and scroll-to-top buttons, light and dark themes, a preloader, and these sections in order: scroll film hero, introduction, products, molecule explorer, manufacturing, figures, quality with document request, R&D, sustainability, where we supply, insights, final call to action.
-
-| Part | State |
-| --- | --- |
-| Hero, molecule explorer, one-peak chart, preloader, sample facts | Built. The hero uses a computer-drawn stand-in film |
-| Products, manufacturing, figures, R&D, insights in their version 2 form | Waiting for the wave 1 images |
-
-**Gate: no other page is started until the client approves the homepage.**
+Built. The hero film is made from the generated still pictures. The Intermediates picture, image 9 in [homepage-image-prompts.md](homepage-image-prompts.md), is still a stand-in.
 
 ## Phase 2: company content
 
 Replace every item reported by `npm run check:content` for text, figures, contact details and photographs.
 
-## Phase 3: remaining pages
+## Phase 3: other pages
+
+Built on 22 December 2026, when the user lifted the rule to wait for homepage approval.
 
 | Page | Purpose |
 | --- | --- |
@@ -26,15 +21,27 @@ Replace every item reported by `npm run check:content` for text, figures, contac
 | Manufacturing | Facilities, equipment, process |
 | Quality | Quality system, certificates, document requests |
 | R&D | Capabilities and custom development |
-| Sustainability and CSR | Practice and initiatives |
+| Sustainability and CSR | Water, solvent, energy, and work in the community |
 | Insights | Articles |
 | Careers | Openings |
-| Contact | Enquiry form with a server route, spam protection and email delivery |
+| Contact | Enquiry form. It opens an email for now. Sending it from the site needs a delivery address |
 | Privacy policy, Terms | Legal text supplied by the company |
 
-For each page: add the route, add its copy in `src/content`, set its path in `pages` and update the header links in `src/config/navigation.ts`, then add it to `src/app/sitemap.ts`.
+The 36 wave 2 pictures in the asset guide are for these pages. Until then they use Unsplash stand-ins.
 
-## Phase 4: launch
+## Phase 4: interactions, app, phone navigation and search
+
+Built on 22 December 2026. Where each part is described: [creative-proposal.md](creative-proposal.md), section 21.
+
+Later, with company input: more product facts (grades, packing, storage), new question articles, forms that send from the site.
+
+## Phase 5: staging
+
+Built on 22 December 2026: page switches, checked settings, tests, and deployment of the `staging` branch. See [page-visibility-management.md](page-visibility-management.md) and [environment-configuration.md](environment-configuration.md).
+
+Next: open one page at a time as its facts and photos arrive. A sensible order is Contact, Products, Quality, About, then the rest.
+
+## Phase 6: launch
 
 Follow the checklist in [deployment.md](deployment.md).
 

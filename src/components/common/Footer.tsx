@@ -1,45 +1,47 @@
-import { PageLink } from "@/components/ui/PageLink";
-import { navigation } from "@/config/navigation";
+import Link from "next/link";
+import { navigation, subPages } from "@/config/navigation";
 import { site } from "@/config/site";
+import { PointerSwitch } from "@/components/interactions/Interactions";
+import { AddToHome } from "@/components/pwa/AddToHome";
+import { AnalyticsChoice } from "./Analytics";
 import { Logo } from "./Logo";
 
-const products = navigation.find((item) => item.label === "Products")?.children ?? [];
+const products = navigation.filter((item) => item.label === "Products").flatMap(subPages);
+const company = navigation.filter((item) => item.label !== "Products").flatMap((item) => [item, ...subPages(item)]);
 const whiteLogo = { "--logo-ink": "#fff", "--logo-teal": "#fff", "--logo-rule": "#fff" } as React.CSSProperties;
 
 const linkClass = "inline-block py-1.5 text-deep-muted transition-colors hover:text-white";
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-foot text-white">
+    <footer className="on-dark bg-foot pb-[calc(env(safe-area-inset-bottom)+var(--bar))] text-white">
       <div className="wrap grid gap-x-8 gap-y-12 pb-12 pt-20 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-4" style={whiteLogo}>
+        <div className="lg:col-span-3" style={whiteLogo}>
           <Logo className="h-12 w-auto" />
           <p className="mt-6 max-w-xs text-deep-muted">{site.description}</p>
         </div>
 
-        <nav aria-label="Company" className="lg:col-span-2">
+        <nav aria-label="Company" id="pages" className="lg:col-span-4">
           <h2 className="font-semibold">Company</h2>
-          <ul className="mt-3">
-            {navigation
-              .filter((item) => item.label !== "Products")
-              .map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} className={linkClass}>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+          <ul className="mt-3 columns-2 gap-8">
+            {company.map((item) => (
+              <li key={item.label}>
+                <Link href={item.href} className={linkClass}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        <nav aria-label="Products" className="lg:col-span-3">
+        <nav aria-label="Products" className="lg:col-span-2">
           <h2 className="font-semibold">Products</h2>
           <ul className="mt-3">
             {products.map((item) => (
               <li key={item.label}>
-                <a href={item.href} className={linkClass}>
+                <Link href={item.href} className={linkClass}>
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -72,14 +74,21 @@ export function Footer() {
         <div className="flex flex-col gap-3 border-t border-deep-rule py-8 text-[0.9375rem] text-deep-muted md:flex-row md:justify-between">
           <p>© {site.name}. All rights reserved.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-2">
-            <PageLink page="privacy">Privacy policy</PageLink>
-            <PageLink page="terms">Terms and conditions</PageLink>
+            <Link href="/privacy" className="link inline-block py-1 hover:text-white">
+              Privacy policy
+            </Link>
+            <Link href="/terms" className="link inline-block py-1 hover:text-white">
+              Terms and conditions
+            </Link>
+            <AnalyticsChoice className="link py-1 hover:text-white" />
+            <PointerSwitch className="hover:text-white" />
           </div>
         </div>
+        <AddToHome className="pb-6 text-deep-muted" />
         {site.draft && (
           <p className="pb-8 text-[0.9375rem] text-deep-muted">
             Review draft. Facts marked &ldquo;Sample data&rdquo;, the contact details and text in [brackets] are waiting for the company. The film and
-            photographs are stand-ins that do not show company facilities.
+            pictures were made for this draft and do not show company facilities or staff.
           </p>
         )}
       </div>

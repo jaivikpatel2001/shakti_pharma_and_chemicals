@@ -7,8 +7,10 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/setup.mjs --test tests/*.test.ts",
     "check:content": "node scripts/check-content.mjs",
-    "check:scale": "node scripts/check-scale.mjs"
+    "check:scale": "node scripts/check-scale.mjs",
+    "check:seo": "node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

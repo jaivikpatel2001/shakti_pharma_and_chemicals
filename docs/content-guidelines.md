@@ -9,10 +9,9 @@ Draft copy may describe what something is ("Samples from the batch are tested ag
 ## Placeholders
 
 - Text waiting on the company goes in [square brackets].
-- Unknown figures are `null` and show as XX.
 - Realistic sample facts carry `sample: true` and the page says "Sample data". Never write samples for certificates, approvals, inspections, customers or awards.
-- **"Stand-in photo"** marks a temporary Unsplash photo that does not show the company. The tag goes when `src` in `src/content/home.ts` points to your own picture, and all tags go when `site.draft` is false.
-- **"Stand-in film"** marks the computer-drawn hero. It goes when `hero.standIn` is false.
+- **"Stand-in photo"** marks a temporary Unsplash photo that does not show the company. The tag goes when the content file points to your own picture, and all tags go when `site.draft` is false.
+- **Generated pictures** have no tag. Those of a plant, a warehouse, a building or water use `draftOnly` in the content files, because visitors would take them for the real place. `check:content` lists them until a real photo replaces them. Generated pictures of materials may stay.
 - `npm run check:content` lists everything left.
 
 ## Voice
@@ -35,7 +34,8 @@ Plain, exact and calm. Write for a purchasing or quality manager comparing suppl
 | Certificates and licences, with numbers and expiry dates | Quality |
 | Which documents can be supplied | Document request |
 | R&D team, equipment and projects | R&D |
-| Environmental practice and community work | Sustainability |
+| Environmental practice | Sustainability |
+| CSR policy, committee, projects and yearly spend | Sustainability, CSR section |
 | Countries supplied, by region | Where we supply |
 | Email, phone, WhatsApp number, address, social links | Footer and all enquiry buttons |
 | Photographs of the plant, laboratory, products and team | Whole page |
@@ -43,4 +43,4 @@ Plain, exact and calm. Write for a purchasing or quality manager comparing suppl
 
 ## Photographs
 
-The stand-ins are Unsplash images under its free licence and do not show the company. Real photos should be landscape, at least 2400px wide, in natural light, with correct protective clothing. Save them in `public/images` and update `src/content/home.ts`.
+The stand-ins are Unsplash images under its free licence and do not show the company. Real photos should be landscape, at least 2400px wide, in natural light, with correct protective clothing. Save them in `public/images` and update the content file of the page.

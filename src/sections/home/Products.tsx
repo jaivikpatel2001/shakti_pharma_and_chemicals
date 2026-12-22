@@ -1,47 +1,33 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { useEffect, useState } from "react";
-import { PageLink } from "@/components/ui/PageLink";
+import Link from "next/link";
+import { useState } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { SampleNote } from "@/components/ui/SampleNote";
-import { mailto } from "@/config/site";
-import { products } from "@/content/home";
+import type { summaries } from "@/content/catalogue";
 
-const { items } = products;
-
-export function Products() {
-  // Rows open independently. Closing one automatically would move the row the visitor just tapped or linked to.
-  const [open, setOpen] = useState([items[0].id]);
+export function Products({ title, items }: { title: string; items: typeof summaries }) {
+  // Rows open independently. Closing one automatically would move the row the visitor just tapped.
+  const [open, setOpen] = useState<string[]>([items[0].id]);
   // The photograph follows the last row opened.
-  const [shown, setShown] = useState(items[0].id);
+  const [[shown, before], setShown] = useState<[string, string]>([items[0].id, ""]);
 
   const show = (id: string) => {
     setOpen((ids) => [...ids, id]);
-    setShown(id);
+    if (id !== shown) setShown([id, shown]);
   };
-
-  // Menu links such as /#solvents open their row.
-  useEffect(() => {
-    const openFromHash = () => {
-      const id = location.hash.slice(1);
-      if (items.some((item) => item.id === id)) show(id);
-    };
-    openFromHash();
-    addEventListener("hashchange", openFromHash);
-    return () => removeEventListener("hashchange", openFromHash);
-  }, []);
 
   return (
     <section id="products" className="section bg-mist">
       <div className="wrap">
-        <h2 className="title">{products.title}</h2>
+        <h2 className="title">{title}</h2>
         <div className="mt-10 grid gap-x-16 lg:mt-16 lg:grid-cols-12">
           <ul className="lg:col-span-7">
             {items.map((item) => {
               const isOpen = open.includes(item.id);
               return (
-                <li key={item.id} id={item.id} className="border-t border-rule last:border-b">
+                <li key={item.id} className="border-t border-rule last:border-b">
                   <h3>
                     <button
                       type="button"
@@ -63,13 +49,13 @@ export function Products() {
                   >
                     <div className="overflow-hidden">
                       <div className="max-w-xl pb-8">
-                        <Photo photo={item.image} sizes="(min-width: 1024px) 1px, 100vw" className="cut mb-6 aspect-3/2 lg:hidden" />
+                        <Photo photo={item.image} sizes="(min-width: 1024px) 1px, 100vw" className="vessel mb-6 aspect-3/2 lg:hidden" />
                         <p className="lead">{item.headline}</p>
                         <p className="mt-2 text-muted">{item.text}</p>
-                        <p className="mt-4 font-medium">{item.examples.join(", ")}</p>
-                        <a href={mailto(`Enquiry: ${item.name}`)} className="link mt-5 inline-block py-1 font-semibold text-action">
-                          Ask about {item.id === "apis" ? "APIs" : item.name.toLowerCase()}
-                        </a>
+                        <p className="mt-4 font-medium">{item.products}</p>
+                        <Link href={`/products/${item.id}`} className="link mt-5 inline-block py-1 font-semibold text-action">
+                          {item.link}
+                        </Link>
                       </div>
                     </div>
                   </div>
@@ -79,12 +65,19 @@ export function Products() {
           </ul>
 
           <div className="hidden lg:col-span-5 lg:block">
-            <div className="cut sticky top-24 aspect-4/5 max-h-[80vh] w-full overflow-hidden bg-land">
+            {/* One vessel: the picture of the category just opened fills it from the bottom, over the one before. */}
+            <div className="vessel sticky top-24 aspect-4/5 max-h-[80vh] w-full overflow-hidden bg-land">
               {items.map((item) => (
                 <div
                   key={item.id}
                   aria-hidden={shown !== item.id}
-                  className={`absolute inset-0 transition-opacity duration-700 ${shown === item.id ? "opacity-100" : "opacity-0"}`}
+                  className={`absolute inset-0 ${
+                    shown === item.id
+                      ? "z-10 transition-[clip-path] duration-1000 ease-out [clip-path:inset(0)]"
+                      : before === item.id
+                        ? "[clip-path:inset(0)]"
+                        : "[clip-path:inset(100%_0_0)]"
+                  }`}
                 >
                   <Photo photo={item.image} sizes="(min-width: 1024px) 40vw, 1px" className="h-full" />
                 </div>
@@ -93,7 +86,9 @@ export function Products() {
           </div>
         </div>
         <p className="mt-10 text-muted">
-          <PageLink page="products">Full product list</PageLink>
+          <Link href="/products" className="link inline-block py-2 font-semibold">
+            Full product list
+          </Link>
         </p>
         {items.some((item) => item.sample) && <SampleNote className="mt-2 text-muted" />}
       </div>

@@ -18,7 +18,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   useLenis(() => ScrollTrigger.update());
 
   return (
-    <ReactLenis root ref={ref} options={{ autoRaf: false, anchors: true }}>
+    <ReactLenis root ref={ref} options={{ autoRaf: false, anchors: true, stopInertiaOnNavigate: true }}>
       {children}
     </ReactLenis>
   );

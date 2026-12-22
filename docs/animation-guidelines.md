@@ -1,6 +1,6 @@
 # Animation guidelines
 
-Motion here explains something: where a batch is, what opened, which region is selected. Most sections stay still.
+Motion here explains something: where a batch is, what opened, which region is selected. Most sections stay still. The pointer, click effects and 404 page have their own guide: [interaction-guidelines.md](interaction-guidelines.md).
 
 ## Who does what
 
@@ -8,7 +8,8 @@ Motion here explains something: where a batch is, what opened, which region is s
 | --- | --- | --- |
 | CSS | Load and hover effects, accordion, photo settle, map zoom | `globals.css`, sections |
 | GSAP ScrollTrigger | Effects tied to scroll position | Hero, Manufacturing, CountUp, `useScrolledPast` |
-| Motion | Menu panels entering and leaving | Header |
+| Motion | Menu panels entering and leaving, the capsule in the phone bar | Header, `MobileNav` |
+| 2D canvas | Click effects and the 404 molecule | `lib/atoms.ts` |
 | Lenis | Smooth scrolling, driven by GSAP's clock | `SmoothScroll` |
 | Three.js | Molecules in the hero and the explorer | `components/three` |
 | Lottie | Preloader and one ambient loop | `Preloader`, `Loop` |
@@ -37,4 +38,4 @@ Never let GSAP and Motion control the same element.
 
 ## Reduced motion
 
-With "reduce motion" on, there is no preloader, film or loop. The hero shows still pictures with the same words. Lenis is off, the manufacturing chapter becomes a normal list, numbers show their final value and transitions are instant. Nothing is hidden.
+With "reduce motion" on, there is no preloader, film, loop, drawn pointer or click effect. The hero shows still pictures with the same words. Lenis is off, the manufacturing chapter becomes a normal list, numbers show their final value and transitions are instant. Nothing is hidden.

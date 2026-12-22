@@ -1,12 +1,13 @@
 "use client";
 
 import Image, { getImageProps } from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Mark, MARK } from "@/components/common/Logo";
+import { Sky } from "@/components/common/Sky";
 import { createFrames } from "@/components/media/frames";
 import { along, scaleBar, SPANS, zoom } from "@/components/media/zoom";
 import type { createLattice } from "@/components/three/molecule";
-import { mailto, site } from "@/config/site";
 import { hero } from "@/content/home";
 import { gsap, useGSAP } from "@/lib/gsap";
 
@@ -175,8 +176,8 @@ export function Hero() {
 
   return (
     <section ref={track} className="relative film:h-[350lvh] lg:film:h-[500lvh]">
-      {/* The header stays see-through until this has scrolled by. */}
-      <div id="sky" className="pointer-events-none absolute top-0 h-[calc(100svh-4rem)] film:h-[104lvh] lg:film:h-[166lvh]" />
+      {/* The header stays see-through until this has scrolled by, just before the bright steel rim passes behind it. */}
+      <Sky className="h-[calc(100svh-4rem)] film:h-[104lvh] lg:film:h-[158lvh]" />
       <div ref={stage} className="film:sticky film:top-0 film:h-lvh film:overflow-hidden">
         <div className="relative h-svh min-h-104 film:h-full film:min-h-0">
           <div data-film className="absolute inset-0 bg-[#0c2843]">
@@ -206,16 +207,16 @@ export function Hero() {
             </h1>
             <p className="lead mt-5 max-w-md md:mt-6">{hero.text}</p>
             <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
-              <a href={mailto("Quote request")} className="btn btn-primary max-sm:px-4">
+              <Link href="/contact" className="btn btn-primary max-sm:px-4">
                 Request a quote
-              </a>
+              </Link>
               <a href="#products" className="btn btn-line bg-deep max-sm:px-4">
                 See what we make
               </a>
             </div>
           </div>
 
-          <div ref={ruler} className="pointer-events-none absolute left-0 top-0 flex h-svh flex-col-reverse items-start text-sm md:flex-row md:items-end">
+          <div ref={ruler} className="pointer-events-none absolute left-0 top-0 flex h-svh flex-col-reverse items-start pb-[calc(var(--bar)+env(safe-area-inset-bottom))] text-sm md:flex-row md:items-end">
             <div className="hidden h-12 items-center gap-3 bg-foot pl-(--gutter) pr-5 font-semibold tabular-nums text-white film:flex" aria-hidden>
               <span className="relative block h-3 w-36">
                 <span className="absolute left-0 h-full w-0.5 bg-white" />
@@ -224,7 +225,6 @@ export function Hero() {
               </span>
               <span data-part className="w-14" />
             </div>
-            {site.draft && hero.standIn && <span className="bg-paper px-2.5 py-1 text-xs text-muted">Stand-in film</span>}
           </div>
         </div>
 
@@ -241,7 +241,7 @@ export function Hero() {
                 width={1600}
                 height={900}
                 sizes={i ? "(min-width: 48rem) 50vw, 100vw" : "100vw"}
-                className={`cut w-full object-cover film:hidden ${i ? "" : "md:aspect-21/9"}`}
+                className={`w-full object-cover film:hidden ${i ? "" : "md:aspect-21/9"}`}
               />
               <div className="film:mx-auto film:w-[min(100%-2*var(--gutter),90rem)] film:pt-(--hero-top)">
                 <h2 className="title mt-5 max-w-[11ch] film:mt-0">{scene.title}</h2>
@@ -260,9 +260,9 @@ export function Hero() {
             className="flex flex-col items-center gap-7 film:invisible film:absolute film:inset-x-0 film:top-[calc(50%+var(--mark)*0.237+clamp(1.25rem,4svh,2.5rem))] film:px-(--gutter)"
           >
             <h2 className="title">{hero.end}</h2>
-            <a href={mailto("Quote request")} className="btn btn-primary">
+            <Link href="/contact" className="btn btn-primary">
               Request a quote
-            </a>
+            </Link>
           </div>
         </div>
       </div>

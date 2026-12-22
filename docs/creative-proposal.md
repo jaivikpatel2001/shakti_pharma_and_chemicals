@@ -2,7 +2,7 @@
 
 Shakti Pharma & Chemicals, homepage version 2. 22 December 2026.
 
-**Status: approved on 22 December 2026.** Section 18 shows what is built. Where this page and [asset-generation-guide.md](asset-generation-guide.md) differ, the guide is newer.
+**Status: approved on 22 December 2026.** Section 18 shows what is built. Section 21 covers the later briefs. Where this page and [asset-generation-guide.md](asset-generation-guide.md) differ, the guide is newer.
 
 A first homepage already exists and is tested. This proposal keeps its foundation (Next.js project, header, footer, themes, buttons, colours, type, accessibility work) and replaces the experience on top of it. Section 12 lists what stays and what changes.
 
@@ -466,6 +466,32 @@ React Three Fiber also limits which React versions we can move to (below 19.4 to
 3. When available: real product list, company facts and site photographs.
 
 ---
+
+## 21. The second and third briefs
+
+Built on 22 December 2026, after your approval.
+
+**Brief 2: interactions, pointer, images and 404.** Lighter colours, picture shapes and preloader: [design-system.md](design-system.md). Pointer, click effects and 404: [interaction-guidelines.md](interaction-guidelines.md).
+
+**Brief 3: app, phone navigation and search.** The 15 deliverables:
+
+| # | Deliverable | Where |
+| --- | --- | --- |
+| 1 | PWA strategy | [pwa-guidelines.md](pwa-guidelines.md), sections 1, 4 and 5 |
+| 2 | Recommended approach for Next.js | The same, section 2 |
+| 3 | Bottom navigation design | [mobile-navigation-guidelines.md](mobile-navigation-guidelines.md), section 2 |
+| 4 | Five items, with Menu fifth | The same, section 1 |
+| 5 | Mobile menu | The same, section 3 |
+| 6 | Competitor research and SEO audit | [competitor-seo-audit.md](competitor-seo-audit.md) |
+| 7 | Keywords and page map | [keyword-research.md](keyword-research.md) |
+| 8 | SEO architecture | [seo-implementation.md](seo-implementation.md), sections 1 to 4 |
+| 9 | AEO and GEO | [geo-aeo-content-strategy.md](geo-aeo-content-strategy.md) |
+| 10 | Visitor journeys (SXO) | [seo-implementation.md](seo-implementation.md), section 6 |
+| 11 | Structured data | The same, section 5 |
+| 12 | Analytics and Search Console | The same, section 7 |
+| 13 | Performance | The same, section 8 |
+| 14 | Project architecture | [architecture.md](architecture.md) |
+| 15 | Documentation structure | [README](../README.md), "Documentation" |
 
 ## Sources
 

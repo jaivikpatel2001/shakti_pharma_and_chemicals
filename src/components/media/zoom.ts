@@ -1,9 +1,9 @@
 /** Millimetres across the film frame at its three key moments: the range, the dish, one crystal face. */
-export const SPANS = { wide: [17, 156, 0.07], tall: [8.5, 132, 0.045] };
+export const SPANS = { wide: [46.8, 156, 0.235], tall: [33, 132, 0.2] };
 /** Film time (0 to 1) at which the whole dish is in view. */
 export const DISH = 0.56;
 
-/** How far between key moments the camera is at film time `t`, and how wide the frame is. The renderer and the on-page ruler share this. */
+/** How far between key moments the camera is at film time `t`, and how wide the frame is. The on-page ruler and asset-source/render/stills.py share this. */
 export function zoom(t: number, spans: number[]) {
   const leg = t < DISH ? 0 : 1;
   const u = leg ? (t - DISH) / (1 - DISH) : t / DISH;

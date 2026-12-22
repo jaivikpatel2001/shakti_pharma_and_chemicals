@@ -1,3 +1,4 @@
+import { range, summaries } from "@/content/catalogue";
 import { FinalCta } from "@/sections/home/FinalCta";
 import { Figures } from "@/sections/home/Figures";
 import { GlobalPresence } from "@/sections/home/GlobalPresence";
@@ -16,7 +17,7 @@ export default function Home() {
     <>
       <Hero />
       <Introduction />
-      <Products />
+      <Products title={range.title} items={summaries} />
       <Molecule />
       <Manufacturing />
       <Figures />

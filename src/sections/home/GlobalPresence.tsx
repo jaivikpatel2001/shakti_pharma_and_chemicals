@@ -17,7 +17,7 @@ export function GlobalPresence() {
       <h2 className="title">{global.title}</h2>
       <p className="lead mt-5 max-w-md text-muted">{global.text}</p>
       <div className="mt-10 grid gap-x-16 gap-y-10 lg:mt-14 lg:grid-cols-12">
-        <div className="cut grid items-center overflow-hidden bg-mist px-[4%] py-[7%] lg:order-last lg:col-span-8" aria-hidden>
+        <div className="grid items-center overflow-hidden mask-x-from-90% mask-y-from-88% py-[5%] max-lg:-mx-(--gutter) lg:order-last lg:col-span-8" aria-hidden>
           <div className="map-land aspect-1200/556 w-full transition-transform duration-1000 ease-out" style={{ transform }} />
         </div>
         <ul className="grid content-start gap-x-6 sm:grid-cols-2 lg:col-span-4 lg:grid-cols-1">

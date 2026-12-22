@@ -2,6 +2,74 @@
 
 Newest first. Times are India Standard Time. Add an entry after every significant milestone.
 
+## 2026-12-22 23:42: Prompts for the last pictures, and a deployment plan
+
+**Completed**
+- [remaining-image-prompts.md](remaining-image-prompts.md): one prompt for each of the 27 stand-in photos.
+- Stand-in photos load straight from Unsplash. The site's resizer gave up on slow ones and left blanks, for example two on the Quality page.
+- [environments-and-visibility-plan.md](environments-and-visibility-plan.md): page visibility, environments, Git and Vercel. A plan only. Nothing is built, pushed or deployed.
+
+## 2026-12-22 22:31: Briefs 2 and 3 built
+
+**Completed**
+- Hero film made from the clean still pictures at 1600 x 900. The Google Flow clips carry a visible mark, so they are not used.
+- A lighter look, a picture shape per subject and a new preloader.
+- The capsule pointer, eight click effects and the 404 page with a loose atom.
+- Phone bar with five items, Menu fifth, and the menu sheet.
+- Search titles and descriptions, structured data, real 404s for unknown products and articles.
+- Google Analytics and Search Console are ready but off until their IDs are set. Analytics also waits for the visitor's yes.
+- The site can be installed, visited pages open offline, and there is an offline page.
+- "Active ingredients" is now "APIs". "Specialty ingredients" is now "Enzymes", at `/products/enzymes`.
+
+**Fixed during testing**
+- The product page showed its picture late on phones: 2.9 seconds, now 0.9.
+- The WhatsApp button covered the contact form and the 404 search on phones.
+- A picture had to be stored before it was shown. Storing now happens on the side.
+- Sixteen descriptions were longer than search results show.
+
+**Tested on the production build, on this computer**
+- Lighthouse on a phone: homepage 97, product page 96. Desktop homepage 100. Accessibility and best practices 100. SEO 69, only because the draft blocks search engines.
+- No accessibility errors on 17 pages in both themes at 390 and 1440px, and on 6 pages at 320, 768 and 1100px. No sideways scrolling.
+- `check:seo`: 36 pages, no problems. Every internal link and anchor works.
+- Offline: visited pages open, new ones show the offline page. A second release takes over with a tab open. The emergency switch empties everything.
+- Analytics, with a made-up ID and Google blocked: nothing is requested before a yes, and a no removes it.
+
+**Decisions**
+- Contact takes the place of About in the phone bar.
+- Categories and products say "supplier" until the company confirms what it makes.
+- Molecule shapes for the click effects come from the Crystallography Open Database, public domain.
+
+**Not checked**
+- Real phones, Safari, Firefox and screen readers.
+- Google's Rich Results Test, which needs a public address.
+- The film script `render.mjs` after its last small change to the arguments.
+
+## 2026-12-22 20:29: All pages built, and your 26 images on the site
+
+**Completed**
+- Every page in the brief: About, Manufacturing, Facilities, Products with 5 category pages and 15 product pages, Quality, R&D, Sustainability and CSR, Careers, Insights with 3 articles, Contact, Privacy and Terms.
+- 26 generated images checked. 19 are on the site, 6 wait for the hero film, and 1 became the share card with the logo.
+- Homepage: the company figures now stand in the sky above the building, by day in the light theme and by night in the dark one. In R&D, visitors turn a filter and watch the crystals go bright and dark.
+- CSR has its own section and menu entry.
+
+**Fixed during testing**
+- The longer menu label broke onto two lines at 1280px.
+- At 1024px the reactor photo covered part of the filter note.
+- On wide screens "Schooling" ran into the text beside it.
+
+**Tested on the production build, on this computer**
+- Lighthouse performance: homepage 100 on phone and desktop, Sustainability 96 on phone. Accessibility and best practices 100. SEO 69, only because the draft blocks search engines on purpose.
+- 36 linked pages open, with no missing anchors and no repeated titles. No accessibility errors on the changed pages, on a phone in light and a desktop in dark.
+- No sideways scrolling at nine widths from 320 to 1920px on the homepage.
+
+**Decisions**
+- Generated pictures of a plant, a warehouse, a building or water are for the draft only. The launch check asks for real photos.
+- The water image opens the Sustainability page. The homepage section keeps its teal field and ripple.
+
+**Not checked**
+- Boiling and melting points, enzyme numbers and usage notes in `catalogue.ts` were written from general knowledge. A chemist must confirm them.
+- Real phones, Safari, Firefox and screen readers.
+
 ## 2026-12-22 18:59: Version 2 approved, and everything that needs no new pictures built
 
 **Completed**
@@ -128,12 +196,14 @@ The client brief changed to a cinematic, scroll-driven homepage. This entry cove
 
 ## Pending
 
-- [ ] Style test: two versions of HOME-HERO-01, then the rest of the wave 1 assets
+- [ ] Image 9, Intermediates
 - [ ] Download the two LottieFiles animations, see `animations.md`
-- [ ] Version 2 of the products, manufacturing, figures, R&D and insights sections, once the images arrive
-- [ ] Client review of the homepage. No other page starts before approval
 - [ ] Company facts, contact details and photographs: run `npm run check:content` for the list
-- [ ] Sign-off on the draft manufacturing and quality descriptions
-- [ ] Social share image, once photography exists
+- [ ] A chemist's check of the product data in `src/content/catalogue.ts`
+- [ ] Sign-off on the draft manufacturing, quality and CSR text
+- [ ] Which materials the company makes itself and which it trades
+- [ ] Google Analytics and Search Console IDs, and a lawyer's check of the analytics notice
+- [ ] Where the contact form should deliver enquiries
+- [ ] Wave 2 images for the other pages
 - [ ] Checks on real phones, Safari, Firefox and a screen reader
 - [ ] Hosting account and domain

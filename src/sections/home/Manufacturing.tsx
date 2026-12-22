@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
-import { PageLink } from "@/components/ui/PageLink";
 import { Photo } from "@/components/ui/Photo";
 import { manufacturing } from "@/content/home";
 import { gsap, ScrollTrigger, STAGE, useGSAP } from "@/lib/gsap";
@@ -33,7 +33,7 @@ export function Manufacturing() {
   });
 
   return (
-    <section id="manufacturing" className="on-dark bg-deep text-on-deep">
+    <section id="manufacturing">
       <div ref={track} className="stage:h-[360vh]">
         <div className="wrap section stage:sticky stage:top-0 stage:flex stage:h-svh stage:flex-col stage:pb-10 stage:pt-24">
           <h2 className="title stage:max-w-2xl">{manufacturing.title}</h2>
@@ -42,19 +42,25 @@ export function Manufacturing() {
             {steps.map((step, i) => (
               <li
                 key={step.name}
-                className={`grid gap-6 md:grid-cols-12 md:gap-8 stage:absolute stage:inset-0 stage:transition-opacity stage:duration-500 ${
-                  i === active ? "" : "stage:opacity-0"
-                }`}
+                style={{ "--away": i - active } as React.CSSProperties}
+                className="grid gap-6 md:grid-cols-12 md:gap-8 stage:absolute stage:inset-0"
               >
-                <div className="md:col-span-5 md:self-center stage:col-span-4 stage:self-end stage:pb-2">
+                <div
+                  className={`md:col-span-5 md:self-center stage:col-span-4 stage:self-end stage:pb-2 stage:transition-opacity stage:duration-500 ${
+                    i === active ? "" : "stage:opacity-0"
+                  }`}
+                >
                   <h3 className="subhead">{step.name}</h3>
-                  <p className="lead mt-3 text-deep-muted">{step.text}</p>
+                  <p className="lead mt-3 text-muted">{step.text}</p>
                 </div>
-                <Photo
-                  photo={step.image}
-                  sizes="(min-width: 1024px) 58vw, 100vw"
-                  className="cut order-first aspect-3/2 md:order-none md:col-span-7 stage:col-start-6 stage:aspect-auto stage:h-full xl:stage:-mt-14 xl:stage:h-[calc(100%+3.5rem)]"
-                />
+                {/* The four pictures stand side by side behind one opening and move past it with the batch. */}
+                <div className="order-first overflow-hidden md:order-none md:col-span-7 stage:col-span-8 stage:col-start-5 stage:h-full xl:stage:-mt-14 xl:stage:h-[calc(100%+3.5rem)]">
+                  <Photo
+                    photo={step.image}
+                    sizes="(min-width: 1024px) 66vw, 100vw"
+                    className="aspect-3/2 stage:aspect-auto stage:h-full stage:translate-x-[calc(var(--away)*100%)] stage:transition-transform stage:duration-1000 stage:ease-out"
+                  />
+                </div>
               </li>
             ))}
           </ol>
@@ -75,14 +81,14 @@ export function Manufacturing() {
                     fill="none"
                     strokeWidth="20"
                     vectorEffect="non-scaling-stroke"
-                    className={filled ? "stroke-brand-teal" : "stroke-deep-rule"}
+                    className={filled ? "stroke-brand-teal" : "stroke-rule"}
                   />
                 </svg>
               ))}
             </div>
             <ul className="mt-3 grid grid-cols-4">
               {steps.map((step, i) => (
-                <li key={step.name} className={`font-semibold transition-colors duration-300 ${i <= active ? "text-white" : "text-deep-muted"}`}>
+                <li key={step.name} className={`font-semibold transition-colors duration-300 ${i <= active ? "text-ink" : "text-muted"}`}>
                   {step.name}
                 </li>
               ))}
@@ -90,9 +96,11 @@ export function Manufacturing() {
           </div>
         </div>
       </div>
-      <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3 pb-16 text-deep-muted stage:pt-12">
+      <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-3 pb-16 text-muted stage:pt-12">
         <p>{manufacturing.note}</p>
-        <PageLink page="manufacturing">Manufacturing in detail</PageLink>
+        <Link href="/manufacturing" className="link inline-block py-2 font-semibold">
+          Manufacturing in detail
+        </Link>
       </div>
     </section>
   );

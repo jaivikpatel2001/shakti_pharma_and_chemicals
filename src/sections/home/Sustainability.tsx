@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { Loop } from "@/components/animations/Loop";
-import { PageLink } from "@/components/ui/PageLink";
 import { SampleNote } from "@/components/ui/SampleNote";
 import { sustainability } from "@/content/home";
 
@@ -20,7 +20,9 @@ export function Sustainability() {
             ))}
           </dl>
           <p className="mt-10 font-medium">
-            <PageLink page="sustainability">Sustainability and CSR</PageLink>
+            <Link href="/sustainability" className="link inline-block py-2 font-semibold">
+              Sustainability and CSR
+            </Link>
           </p>
           {sustainability.topics.some((topic) => topic.sample) && <SampleNote className="mt-2 font-medium" />}
         </div>

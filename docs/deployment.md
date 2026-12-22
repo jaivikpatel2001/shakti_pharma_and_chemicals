@@ -11,9 +11,10 @@ Vercel, which runs Next.js without extra setup. Its free plan is for non-commerc
 1. Push the repository to GitHub, GitLab or Bitbucket.
 2. Import it in Vercel. The framework settings are detected.
 3. Set `NEXT_PUBLIC_SITE_URL` to the final address, such as `https://www.example.com`.
-4. Deploy, then connect the domain.
+4. Optional: set `NEXT_PUBLIC_GA_ID` and `GOOGLE_SITE_VERIFICATION`. See `.env.example`.
+5. Deploy, then connect the domain.
 
-Changing `NEXT_PUBLIC_SITE_URL` needs a new build.
+Changing any of these needs a new build.
 
 ## Sharing a draft with the client
 
@@ -25,8 +26,10 @@ Keep `site.draft` set to `true`. Search engines are then blocked by both `robots
 - [ ] `site.draft` is `false` in `src/config/site.ts`
 - [ ] `npm run check:content` passes
 - [ ] `npm run lint` and `npm run build` pass
+- [ ] `npm run check:seo -- https://the-live-address` passes
+- [ ] The site installs on a real Android phone and iPhone, and a visited page opens in airplane mode
+- [ ] A lawyer has checked the analytics notice, if analytics is on
 - [ ] The Unsplash entry is removed from `next.config.ts`
-- [ ] A share image is added as `src/app/opengraph-image.png` (1200 by 630)
 - [ ] Email, phone and WhatsApp links are tested on a real phone
 - [ ] Privacy policy and terms are published
 - [ ] Lighthouse is re-run on the live address

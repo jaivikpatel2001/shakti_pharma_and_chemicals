@@ -13,7 +13,15 @@
 | Component | Notes |
 | --- | --- |
 | `Photo` | Tags itself "Stand-in photo" only while the site is a draft and the picture comes from Unsplash. Fills its box, so the caller sets the aspect ratio. Always pass an honest `sizes`. Use `preload` only for the first photo on a page |
-| `PageLink` | Link to a planned page. Plain text until the route exists |
+| `PageHero` | The light opening of every inner page. `shape` decides how the photo is framed: [design-system.md](design-system.md). Pass `aside` to use the right side for something else |
+| `NextStep` | The teal block that ends an inner page and points to the next one |
+| `MobileNav`, `MenuSheet` | Phone bar and menu. Open the menu from anywhere with `openMenu()`. Links come from `navigation.ts` |
+| `QuickSearch` | Product search with results under the field. Used in the menu and on the 404 page |
+| `Interactions` | Loads the pointer and click effects. Remove its line in `layout.tsx` to switch both off. A section opts in with `data-cursor="explore"`, `view`, `rotate` or `drag` |
+| `Analytics` | Renders nothing without `NEXT_PUBLIC_GA_ID`. Count something new with `track()` from `lib/track.ts`, never with personal details |
+| `JsonLd` | The only way to print structured data. It escapes the text |
+| `Crumbs` | The path above a title, with search-engine data |
+| `Formula` | Writes a chemical formula with real subscripts |
 | `Logo` | Traced 1:1 from the client's vector file. Do not redraw. Colours come from `--logo-*` |
 | `SampleNote` | One line under a section whose facts are samples. Gone when `site.draft` is false |
 | `Loop` | A decorative Lottie loop. See [animations.md](animations.md) |

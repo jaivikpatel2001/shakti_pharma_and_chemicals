@@ -1,26 +1,18 @@
 /**
- * All homepage copy and images.
+ * Homepage copy and images. Products come from catalogue.ts and articles from insights.ts.
  *
+ * The same rules hold for every file in this folder:
  * `sample: true` marks realistic stand-in facts. The page labels them "Sample data" while the site is a draft.
  * Text in [square brackets] is waiting on the company and is never filled with a sample: certificates, approvals,
  * inspections. `npm run check:content` lists both and fails until none are left.
  * Everything else describes what a thing is, not what this company has achieved.
  */
 
-export type Photo = { src: string; alt: string };
-
-/** Unsplash stand-ins (free licence). Replace `src` with "/images/..." once the company supplies photos. */
-const standIn = (id: string, alt: string, width = 1600): Photo => ({
-  // Kept small: the image resizer gives up on a remote photo after 7 seconds.
-  src: `https://images.unsplash.com/photo-${id}?w=${width}&q=75&fm=jpg&fit=max`,
-  alt,
-});
+import { draftOnly, made } from "./photo";
 
 export const hero = {
   lines: ["Medicine begins", "with its materials."],
   text: "Active ingredients, excipients, intermediates and solvents for the companies that make medicines.",
-  /** True while the moving pictures are the 3D stand-in from asset-source/render. Set it to false for the final film. */
-  standIn: true,
   opening: "White powder shaped like a snowy mountain range against a navy background",
   scenes: [
     { title: "These are not mountains.", still: "dish", alt: "The same powder seen from further back: a small heap in a steel dish" },
@@ -39,58 +31,7 @@ export const introduction = {
   title: "We make the ingredients behind the medicine.",
   body: "Our customers need the same material, batch after batch, with the paperwork to prove it. That is the whole of our work.",
   sample: true,
-  image: standIn("1745420052756-1b1c294a6420", "Laboratory analyst in protective clothing handling a sample"),
-};
-
-export const products = {
-  title: "What we make",
-  items: [
-    {
-      id: "apis",
-      name: "Active ingredients",
-      headline: "The part that treats.",
-      text: "The compounds that give a medicine its effect.",
-      examples: ["Paracetamol", "Metformin hydrochloride", "Ibuprofen"],
-      sample: true,
-      image: standIn("1581091013158-5c7184f43b62", "Gloved hand weighing a sample on an analytical balance"),
-    },
-    {
-      id: "excipients",
-      name: "Excipients",
-      headline: "The part that holds it together.",
-      text: "The materials that carry, bind, protect and release the active ingredient.",
-      examples: ["Microcrystalline cellulose", "Lactose monohydrate", "Magnesium stearate"],
-      sample: true,
-      image: standIn("1593095948071-474c5cc2989d", "Scoop resting in fine white powder"),
-    },
-    {
-      id: "intermediates",
-      name: "Intermediates",
-      headline: "The step before.",
-      text: "The compounds formed on the way to an active ingredient.",
-      examples: ["4-Aminophenol", "Dicyandiamide", "Isobutylbenzene"],
-      sample: true,
-      image: standIn("1758426637739-fcb6eea3f4d8", "Rows of stoppered glass reagent bottles"),
-    },
-    {
-      id: "solvents",
-      name: "Solvents",
-      headline: "The liquid behind the reaction.",
-      text: "Liquids for reaction, extraction, crystallisation and cleaning.",
-      examples: ["Isopropyl alcohol", "Acetone", "Ethyl acetate"],
-      sample: true,
-      image: standIn("1532094349884-543bc11b234d", "Clear laboratory glassware holding a colourless liquid"),
-    },
-    {
-      id: "specialty",
-      name: "Specialty ingredients",
-      headline: "For formulas that need something different.",
-      text: "Biological and custom materials for less common formulations.",
-      examples: ["Papain", "Bromelain", "Serratiopeptidase"],
-      sample: true,
-      image: standIn("1710857389305-5cba9211033f", "Pale granular material spread on a grey surface"),
-    },
-  ],
+  image: made("introduction/home-introduction-material", "Gloved hand levelling white powder in a steel tray with a straight edge"),
 };
 
 /** Paracetamol, drawn from its published crystal structure. Shown as an example of an active ingredient. */
@@ -113,24 +54,30 @@ export const manufacturing = {
     {
       name: "Raw material",
       text: "Incoming materials are identified, sampled and held until they are approved for use.",
-      image: standIn("1643625757115-a712ca47a3af", "Liquid being poured into a glass beaker of white powder"),
+      image: draftOnly("manufacturing/home-manufacturing-raw-material", "Open drum of white powder in front of a row of closed drums"),
     },
     {
       name: "Processing",
       text: "Reaction, separation, drying and sizing, with the critical steps monitored and recorded.",
-      image: standIn("1513828646384-e4d8ec30d2bb", "Stainless steel vessel surrounded by process pipework"),
+      image: draftOnly("manufacturing/home-manufacturing-processing", "Stainless steel reactor with a round sight glass, seen from below"),
     },
     {
       name: "Testing",
       text: "Samples from the batch are tested against its specification.",
-      image: standIn("1732690233982-1d4567384ea1", "Gloved hand loading a sample into a laboratory instrument"),
+      image: made("manufacturing/home-manufacturing-testing", "Gloved hand placing a glass vial in a round sample tray"),
     },
     {
       name: "Release",
       text: "The batch record is reviewed, and only then is the batch packed and dispatched.",
-      image: standIn("1587293852726-70cdb56c2866", "Palletised goods stacked on tall warehouse racking"),
+      image: draftOnly("manufacturing/home-manufacturing-release", "Row of closed white drums beside an open loading door"),
     },
   ],
+};
+
+/** Behind the figures: day in the light theme, night in the dark one. */
+export const site = {
+  day: draftOnly("glance/home-facility-day", "Long white factory building with a taller navy block, in morning light"),
+  night: draftOnly("glance/home-facility-night", "The same factory building at night with its windows lit"),
 };
 
 /** Replace each value with a verified number, then delete its `sample` flag. */
@@ -173,8 +120,13 @@ export const research = {
     { name: "Technology transfer", text: "Moving a process from laboratory to plant without changing the result." },
   ],
   note: "[R&D team, equipment and projects to confirm]",
-  image: standIn("1581093577421-f561a654a353", "Researcher working at a brightly lit laboratory bench"),
-  detail: standIn("1599727277757-3f54e54ea618", "Capped sample vials lined up on a laboratory bench"),
+  crystals: {
+    open: made("innovation/home-innovation-crystals-open", "Fans of fine crystals, bright blue and white"),
+    crossed: made("innovation/home-innovation-crystals-crossed", "The same crystals with most of the fans turned dark"),
+    label: "Turn the filter",
+    note: "Illustration of crystals under a polarised light microscope. Each fan goes bright or dark as the filter turns, which shows how its crystals are lined up.",
+  },
+  image: made("innovation/home-innovation-bench", "Small glass reactor on a laboratory bench with crystals swirling in clear liquid"),
 };
 
 export const sustainability = {
@@ -182,7 +134,7 @@ export const sustainability = {
   topics: [
     { name: "Water and waste", text: "Spent solvent is recovered and distilled for reuse.", sample: true },
     { name: "Energy", text: "Heat from one process step warms the next.", sample: true },
-    { name: "Community", text: "Apprenticeships for people who live near our sites.", sample: true },
+    { name: "Community", text: "Skills, health and schooling for the people who live near our sites.", sample: true },
   ],
 };
 
@@ -200,22 +152,11 @@ export const global = {
   ],
 };
 
-/** Suggested topics, not published articles. */
-export const insights = {
-  title: "Insights for buyers",
-  image: standIn("1742137587512-1276fbcf973c", "Laboratory glassware and reagent bottles in low light"),
-  items: [
-    { title: "What to read first on a certificate of analysis", text: "The lines that tell you whether a batch fits your specification." },
-    { title: "Drug master files, explained for procurement teams", text: "What a DMF covers, who can read it and when you need one." },
-    { title: "Choosing an excipient grade", text: "Questions to settle with your supplier before the first trial batch." },
-  ],
-};
-
 export const finalCta = {
   title: "Tell us what you are making.",
   routes: [
-    { name: "Request a quote", text: "Send a product, grade, quantity and destination.", subject: "Quote request" },
-    { name: "Request documents", text: "Ask for the papers your approval process needs.", subject: "Document request" },
-    { name: "Discuss a partnership", text: "Talk about supply agreements or custom work.", subject: "Partnership enquiry" },
+    { name: "Request a quote", text: "Send a product, grade, quantity and destination.", href: "/contact" },
+    { name: "Request documents", text: "Ask for the papers your approval process needs.", href: "/quality#documents" },
+    { name: "Discuss a partnership", text: "Talk about supply agreements or custom work.", href: "/contact?about=partnership" },
   ],
 };

@@ -2,13 +2,13 @@
 
 Every image, video and 3D asset for the whole website, with prompts ready to paste.
 
-**Status: approved on 22 December 2026.** The homepage already runs with computer-drawn stand-ins for the hero. Your images and clips replace them. The first job is in section 1.
+**Status: approved on 22 December 2026.** The hero film is finished. It is made from your six hero stills, not from video, so it carries no watermark. **Next: HOME-PROD-03.** The other 26 homepage images are done.
 
 | What | Count | When |
 | --- | --- | --- |
-| Homepage images | 27 | Wave 1, now |
-| Homepage hero videos | 4 | Wave 1, after the six hero images |
-| Images for the other pages | 36 | Wave 2, after the homepage is approved |
+| Homepage images | 27 | Wave 1, 26 done |
+| Homepage hero videos | 4 | Made, not used. See section 7 |
+| Images for the other pages | 36 | Wave 2, next |
 | Real photographs or scans | 5 sets | Never generated |
 | 3D models | 0 to make | Built in code from published crystal data |
 
@@ -33,16 +33,9 @@ Wait for my reply before you go on. This image sets the light for all the others
 2. Paste the prompt. It already says which picture does what.
 3. Work in this order: HOME-HERO-02, 03, 04, 05, 06.
 
-### The four clips
+### The hero film
 
-1. Open Flow and start a project.
-2. Click the model name in the prompt box, choose **Video**, then **Frames**.
-3. Choose **Veo 3.1 Lite**. It is the model Google lists for first and last frames.
-4. Drag the first image onto **Add start frame** and the second onto **Add end frame**.
-5. Choose the ratio, 16:9 or 9:16, and 8 seconds.
-6. Paste the prompt from section 7 and generate.
-7. Watch it twice. Reject it if the powder moves, the navy changes, or the camera speeds up.
-8. Save the good one under the name in its entry.
+Nothing for you to do. `asset-source/render/stills.py` turns the six stills into 120 frames for computers and 60 for phones. The steps are in [asset-source/render/README.md](../asset-source/render/README.md).
 
 ### After that
 
@@ -108,7 +101,7 @@ Checked on 22 December 2026 on each maker's own pages. These products change oft
 
 Flow is for people aged 18 and over and is available in India. An account without a plan gets 50 credits a day, and unused credits do not carry over ([credits](https://support.google.com/flow/answer/16526234?hl=en)). Google also says free accounts may be unable to make video at busy times, about 7:30 to 10:30 in the evening in India ([access](https://support.google.com/flow/answer/16353544?hl=en)).
 
-I could not confirm how Flow marks its videos. If a clip has a visible watermark, send it anyway and I will check whether it falls outside the crop. Do not try to remove one.
+Flow marks every clip made in this region with a small visible AI label, and its settings say so. Nobody should erase it, so anything that must be free of marks is built from still pictures.
 
 ### Your own tools, tested
 
@@ -123,33 +116,35 @@ Both test files are in `asset-source/images/tests/` and `asset-source/videos/tes
 
 | Scene | Visual | Scroll progress | Made with | Source |
 | --- | --- | --- | --- | --- |
-| 1 | Snow-white range under a navy sky, with the headline | 0 to 8% | Still image | HOME-HERO-01 |
-| 2 | The camera pulls back and the mountains become powder in a dish | 8 to 31% | Frames 1 to 67 | HOME-VID-01 |
+| 1 | Snow-white range under a navy sky, with the headline | 0 to 8% | Frame 1 | HOME-HERO-01 |
+| 2 | The camera pulls back and the mountains become powder in a dish | 8 to 31% | Frames 1 to 67 | HOME-HERO-01 and 02 |
 | 3 | The dish, held still | 31 to 37% | Frame 68 | HOME-HERO-02 |
-| 4 | The camera drops into the powder until every grain is a crystal | 37 to 46% | Frames 68 to 97 | HOME-VID-02 |
-| 5 | One crystal face slowly fills the screen, where film changes to live 3D | 46 to 60% | Frames 98 to 120, made by me | HOME-HERO-03 |
+| 4 | The camera drops into the powder until every grain is a crystal | 37 to 46% | Frames 68 to 97 | HOME-HERO-02 and 03 |
+| 5 | One crystal face slowly fills the screen, where film changes to live 3D | 46 to 60% | Frames 98 to 120 | HOME-HERO-03 |
 | 6 | Inside the crystal: drifting molecules lock into order | 60 to 80% | Live 3D | Section 9 |
 | 7 | The lattice becomes the logo, and the call to action returns | 80 to 100% | Live 3D, then the real logo | Section 9 |
 
-These are the positions the homepage uses now. They can move a little to suit the real clips.
+The camera path and the ruler use the same numbers, in `src/components/media/zoom.ts`.
 
 ### How the frames connect
 
 ```text
-HOME-HERO-01 --[ VID-01 ]--> HOME-HERO-02 --[ VID-02 ]--> HOME-HERO-03 --> crystal face --> live 3D
-   range                         dish                       crystals         (made by me)
+HOME-HERO-01 --> HOME-HERO-02 --> HOME-HERO-03 --> crystal face --> live 3D
+   range            dish            crystals       plain colour
 
-HOME-HERO-04 --[ VID-03 ]--> HOME-HERO-05 --[ VID-04 ]--> HOME-HERO-06 --> crystal face --> molecule frames
+HOME-HERO-04 --> HOME-HERO-05 --> HOME-HERO-06 --> crystal face --> molecule frames
 ```
 
-- The last frame of one clip is **the same file** as the first frame of the next. Never regenerate it in between.
-- Upload the images at the exact ratio of the video, so the tool does not crop them.
-- The camera must move at constant speed. The visitor's scrolling supplies the acceleration.
-- Reject a clip if the powder moves, the navy changes colour, or a shape melts into another.
+- **Range to dish:** the range picture shrinks onto the heap in the dish picture. Its ridge settles into the outline of the heap on the way, so only one mountain is ever on screen.
+- **Dish to crystals:** one continuous push into the powder. Smaller copies of the crystal picture fill the space between the two scales.
+- **Crystals to 3D:** the camera moves into the flat crystal until it fills the screen with #DBE4EA, where the 3D scene starts.
 
-**If the mountain-to-dish change will not work after about ten tries,** stop. Film it instead: flour or icing sugar in a steel dish, a phone with a macro lens on a slider, navy card behind, one lamp from the left. That can look better than the generated version and costs very little.
 
 ## 7. Video assets
+
+**Not used on the site.** All four clips were made in Flow on 22 December 2026 with Omni 1.2 Flash (8 seconds, 720p, 24 credits each). Veo 3.1 Lite was tried first and stood still or cut between scenes. Flow puts a visible AI label on every clip made in this region, and you asked for no watermark. The label is not to be erased, so the film is built from the stills instead, which never had one.
+
+The prompts stay here in case you want the clips for something else.
 
 ### HOME-VID-01: Range to dish
 
@@ -299,21 +294,17 @@ No other videos are planned. The manufacturing chapter uses four strong stills w
 
 ## 8. Image sequences
 
-You supply the four clips. I do the rest.
+Made from your six stills by `asset-source/render/stills.py`, with nothing to download or cut.
 
 | Setting | Desktop | Phone |
 | --- | --- | --- |
 | Folder | `home/hero/sequence-wide/` | `home/hero/sequence-tall/` |
-| Film frames | 120: 67 and 30 from your clips, 23 made by me | 60: 34 and 14 from your clips, 12 made by me |
+| Film frames | 120 | 60 |
 | Molecule frames | 30, only for screens without live 3D | 30 |
 | Film frame size | 1600 x 900 | 720 x 1280 |
-| Format | AVIF, quality 45 | AVIF, quality 40. Molecule frames are 576 x 1024, quality 32 |
-| Weight now, with the stand-in film | 4.65 MB, of which most visitors load 2.25 MB | 2.06 MB |
+| Format | AVIF, quality 36. Molecule frames 45 | AVIF, quality 36. Molecule frames are 576 x 1024, quality 32 |
+| Weight | 4.78 MB, of which most visitors load 2.38 MB | 2.10 MB |
 | Limit | 5 MB | 2.2 MB |
-
-Photographs hold more detail than the stand-in, so I will check the weight again with your clips.
-
-What I do with them: take evenly spaced frames with ffmpeg, match the navy across clips, enlarge the middle of your crystal picture for the last 23 frames, compress with `asset-source/render/encode.mjs`, then switch off the "Stand-in film" tag. The steps are in `asset-source/render/README.md`.
 
 ## 9. 3D assets
 
@@ -1210,7 +1201,7 @@ text, letters, numbers, labels, logo, watermark, pills, capsules, tablets, syrin
 
 ## 12. Wave 2: other pages
 
-Make these only after the homepage is approved. The style may still change.
+**Use [remaining-image-prompts.md](remaining-image-prompts.md) instead of this section.** It has the 27 pictures the finished pages need, in their real shapes. The prompts below were written before those pages existed.
 
 ### About Us
 
@@ -2406,49 +2397,49 @@ Status moves from Pending to Generated, Approved, then Integrated.
 
 | Done | Asset ID | File | Ratio | Status |
 | --- | --- | --- | --- | --- |
-| [ ] | HOME-HERO-01 | `public/images/home/hero/home-hero-range.webp` | 16:9 | Pending |
-| [ ] | HOME-HERO-02 | `public/images/home/hero/home-hero-dish.webp` | 16:9 | Pending |
-| [ ] | HOME-HERO-03 | `public/images/home/hero/home-hero-crystals.webp` | 16:9 | Pending |
-| [ ] | HOME-HERO-04 | `public/images/home/hero/home-hero-range-tall.webp` | 9:16 | Pending |
-| [ ] | HOME-HERO-05 | `public/images/home/hero/home-hero-dish-tall.webp` | 9:16 | Pending |
-| [ ] | HOME-HERO-06 | `public/images/home/hero/home-hero-crystals-tall.webp` | 9:16 | Pending |
-| [ ] | HOME-INTRO-01 | `public/images/home/introduction/home-introduction-material.webp` | 4:5 | Pending |
-| [ ] | HOME-PROD-01 | `public/images/home/products/product-api-category.webp` | 3:2 | Pending |
-| [ ] | HOME-PROD-02 | `public/images/home/products/product-excipients-category.webp` | 3:2 | Pending |
+| [x] | HOME-HERO-01 | `public/images/home/hero/home-hero-range.webp` | 16:9 | Integrated |
+| [x] | HOME-HERO-02 | `public/images/home/hero/home-hero-dish.webp` | 16:9 | Integrated |
+| [x] | HOME-HERO-03 | `public/images/home/hero/home-hero-crystals.webp` | 16:9 | Integrated |
+| [x] | HOME-HERO-04 | `public/images/home/hero/home-hero-range-tall.webp` | 9:16 | Integrated |
+| [x] | HOME-HERO-05 | `public/images/home/hero/home-hero-dish-tall.webp` | 9:16 | Integrated |
+| [x] | HOME-HERO-06 | `public/images/home/hero/home-hero-crystals-tall.webp` | 9:16 | Integrated |
+| [x] | HOME-INTRO-01 | `public/images/home/introduction/home-introduction-material.webp` | 4:5 | Integrated |
+| [x] | HOME-PROD-01 | `public/images/home/products/product-api-category.webp` | 3:2 | Integrated |
+| [x] | HOME-PROD-02 | `public/images/home/products/product-excipients-category.webp` | 3:2 | Integrated |
 | [ ] | HOME-PROD-03 | `public/images/home/products/product-intermediates-category.webp` | 3:2 | Pending |
-| [ ] | HOME-PROD-04 | `public/images/home/products/product-solvents-category.webp` | 3:2 | Pending |
-| [ ] | HOME-PROD-05 | `public/images/home/products/product-specialty-category.webp` | 3:2 | Pending |
-| [ ] | HOME-MFG-01 | `public/images/home/manufacturing/home-manufacturing-raw-material.webp` | 16:9 | Pending |
-| [ ] | HOME-MFG-02 | `public/images/home/manufacturing/home-manufacturing-processing.webp` | 16:9 | Pending |
-| [ ] | HOME-MFG-03 | `public/images/home/manufacturing/home-manufacturing-testing.webp` | 16:9 | Pending |
-| [ ] | HOME-MFG-04 | `public/images/home/manufacturing/home-manufacturing-release.webp` | 16:9 | Pending |
-| [ ] | HOME-GLANCE-01 | `public/images/home/glance/home-facility-day.webp` | 16:9 | Pending |
-| [ ] | HOME-GLANCE-02 | `public/images/home/glance/home-facility-night.webp` | 16:9 | Pending |
-| [ ] | HOME-QUAL-01 | `public/images/home/quality/home-quality-laboratory.webp` | 3:2 | Pending |
-| [ ] | HOME-RND-01 | `public/images/home/innovation/home-innovation-crystals-open.webp` | 1:1 | Pending |
-| [ ] | HOME-RND-02 | `public/images/home/innovation/home-innovation-crystals-crossed.webp` | 1:1 | Pending |
-| [ ] | HOME-RND-03 | `public/images/home/innovation/home-innovation-bench.webp` | 4:5 | Pending |
-| [ ] | HOME-SUS-01 | `public/images/home/sustainability/home-sustainability-water.webp` | 16:9 | Pending |
-| [ ] | HOME-INS-01 | `public/images/home/insights/home-insight-01.webp` | 3:2 | Pending |
-| [ ] | HOME-INS-02 | `public/images/home/insights/home-insight-02.webp` | 3:2 | Pending |
-| [ ] | HOME-INS-03 | `public/images/home/insights/home-insight-03.webp` | 3:2 | Pending |
-| [ ] | HOME-SHARE-01 | `public/images/home/share/home-share-plate.webp` | 1.91:1 | Pending |
+| [x] | HOME-PROD-04 | `public/images/home/products/product-solvents-category.webp` | 3:2 | Integrated |
+| [x] | HOME-PROD-05 | `public/images/home/products/product-specialty-category.webp` | 3:2 | Integrated |
+| [x] | HOME-MFG-01 | `public/images/home/manufacturing/home-manufacturing-raw-material.webp` | 16:9 | Integrated |
+| [x] | HOME-MFG-02 | `public/images/home/manufacturing/home-manufacturing-processing.webp` | 16:9 | Integrated |
+| [x] | HOME-MFG-03 | `public/images/home/manufacturing/home-manufacturing-testing.webp` | 16:9 | Integrated |
+| [x] | HOME-MFG-04 | `public/images/home/manufacturing/home-manufacturing-release.webp` | 16:9 | Integrated |
+| [x] | HOME-GLANCE-01 | `public/images/home/glance/home-facility-day.webp` | 16:9 | Integrated |
+| [x] | HOME-GLANCE-02 | `public/images/home/glance/home-facility-night.webp` | 16:9 | Integrated |
+| [x] | HOME-QUAL-01 | `public/images/home/quality/home-quality-laboratory.webp` | 3:2 | Integrated |
+| [x] | HOME-RND-01 | `public/images/home/innovation/home-innovation-crystals-open.webp` | 1:1 | Integrated |
+| [x] | HOME-RND-02 | `public/images/home/innovation/home-innovation-crystals-crossed.webp` | 1:1 | Integrated |
+| [x] | HOME-RND-03 | `public/images/home/innovation/home-innovation-bench.webp` | 4:5 | Integrated |
+| [x] | HOME-SUS-01 | `public/images/home/sustainability/home-sustainability-water.webp` | 16:9 | Integrated |
+| [x] | HOME-INS-01 | `public/images/home/insights/home-insight-01.webp` | 3:2 | Integrated |
+| [x] | HOME-INS-02 | `public/images/home/insights/home-insight-02.webp` | 3:2 | Integrated |
+| [x] | HOME-INS-03 | `public/images/home/insights/home-insight-03.webp` | 3:2 | Integrated |
+| [x] | HOME-SHARE-01 | `public/images/home/share/home-share-plate.webp` | 1.91:1 | Integrated |
 
 ### Wave 1: hero videos
 
 | Done | Asset ID | File | Ratio | Status |
 | --- | --- | --- | --- | --- |
-| [ ] | HOME-VID-01 | `asset-source/videos/home/home-hero-sequence-a.mp4` | 16:9 | Pending |
-| [ ] | HOME-VID-02 | `asset-source/videos/home/home-hero-sequence-b.mp4` | 16:9 | Pending |
-| [ ] | HOME-VID-03 | `asset-source/videos/home/home-hero-sequence-a-tall.mp4` | 9:16 | Pending |
-| [ ] | HOME-VID-04 | `asset-source/videos/home/home-hero-sequence-b-tall.mp4` | 9:16 | Pending |
+| [x] | HOME-VID-01 | `asset-source/videos/home/home-hero-sequence-a.mp4` | 16:9 | Made in Flow, not used |
+| [x] | HOME-VID-02 | `asset-source/videos/home/home-hero-sequence-b.mp4` | 16:9 | Made in Flow, not used |
+| [x] | HOME-VID-03 | `asset-source/videos/home/home-hero-sequence-a-tall.mp4` | 9:16 | Made in Flow, not used |
+| [x] | HOME-VID-04 | `asset-source/videos/home/home-hero-sequence-b-tall.mp4` | 9:16 | Made in Flow, not used |
 
 ### Made by me, nothing for you to do
 
 | Done | Item | File |
 | --- | --- | --- |
-| Stand-in | Desktop frames, 150 | `public/images/home/hero/sequence-wide/frame-0001.avif` to `frame-0150.avif` |
-| Stand-in | Phone frames, 90 | `public/images/home/hero/sequence-tall/frame-0001.avif` to `frame-0090.avif` |
+| Done | Desktop frames, 150 | `public/images/home/hero/sequence-wide/frame-0001.avif` to `frame-0150.avif` |
+| Done | Phone frames, 90 | `public/images/home/hero/sequence-tall/frame-0001.avif` to `frame-0090.avif` |
 | Done | Molecule and crystal data | `public/data/molecules/paracetamol.json` |
 | Done | Molecule stills, 4 | `public/images/home/molecule/` |
 | Done | Layout pictures, 6 | `asset-source/references/` |
@@ -2503,3 +2494,73 @@ Status moves from Pending to Generated, Approved, then Integrated.
 | [ ] | REAL-03 | `public/images/quality/certificate-<name>.webp` |
 | [ ] | REAL-04 | `public/images/careers/careers-team-01.webp` |
 | [ ] | REAL-05 | `public/images/sustainability/community-01.webp` |
+
+## 15. Pointer, click effects, preloader and 404
+
+**Built on 22 December 2026.** The behaviour is in [interaction-guidelines.md](interaction-guidelines.md).
+
+**You do not need to generate anything here.** All of it is drawn in code, because drawn shapes stay sharp at every size, follow the light and dark themes, weigh almost nothing and have correct chemistry. Image generators get molecules wrong.
+
+### GLB, code or SVG
+
+| Asset | Made as | Why |
+| --- | --- | --- |
+| Pointer capsule | HTML and CSS | Two shapes. It must react within one frame |
+| Six molecules | Drawn in code from atom positions | They turn, so a flat SVG will not do. A GLB file needs Three.js, about 135 KB on every page for 24 small balls |
+| Preloader molecule | The existing Lottie file, recoloured | It already works. Only the colours change |
+| Preloader exit edge | SVG path traced from HOME-HERO-01 | One line that must match the picture |
+| 404 numbers | Drawn in code with the same engine | Atoms must move one by one |
+| Offline page bond | SVG | Two circles and a line |
+| App icons | PNG from the logo PDF | Phones ask for PNG |
+
+### Files
+
+| Asset ID | File | Format | Size | Ratio | How it is made |
+| --- | --- | --- | --- | --- | --- |
+| INT-MOL-01 | `public/data/molecules/water.json` | JSON | Under 1 KB | None | Published bond length 0.96 angstrom, angle 104.5 degrees |
+| INT-MOL-02 | `public/data/molecules/carbon-dioxide.json` | JSON | Under 1 KB | None | Published bond length 1.16 angstrom, straight |
+| INT-MOL-03 | `public/data/molecules/benzene.json` | JSON | Under 1 KB | None | Crystallography Open Database, through `scripts/build-molecule.mjs` |
+| INT-MOL-04 | `public/data/molecules/glucose.json` | JSON | Under 1 KB | None | The same |
+| INT-MOL-05 | `public/data/molecules/aspirin.json` | JSON | Under 1 KB | None | The same |
+| INT-MOL-06 | `public/data/molecules/caffeine.json` | JSON | Under 1 KB | None | The same |
+| INT-PRE-01 | `public/animations/preloader-light.json` | Lottie | Under 15 KB | 1:1 | The current file with navy atoms and teal accents |
+| INT-PRE-02 | Inside `Preloader.tsx` | SVG path | Under 1 KB | Stretches to the screen | Ridge line of HOME-HERO-01, 60 points |
+| INT-404-01 | Inside `LostAtom.tsx` | Code | Under 5 KB | Fits the screen | Positions for 4, a ring, 4 |
+| INT-OFF-01 | Inside the offline page | SVG | Under 1 KB | 2:1 | Two atoms and the bond between them |
+| INT-ICON-01 | `public/icons/icon-192.png` | PNG | 192 x 192 | 1:1 | Logo mark on white |
+| INT-ICON-02 | `public/icons/icon-512.png` | PNG | 512 x 512 | 1:1 | The same |
+| INT-ICON-03 | `public/icons/icon-maskable-512.png` | PNG | 512 x 512 | 1:1 | Mark inside the middle 80% |
+| INT-ICON-04 | `src/app/apple-icon.png` | PNG | 180 x 180 | 1:1 | No transparency |
+
+The six molecules ended up in one file, `public/data/molecules/clicks.json`, made by `scripts/build-click-molecules.mjs`. The script names each source entry in the Crystallography Open Database (2100348, 1558408, 4506597 and 4504310, public domain). The icons come from `scripts/build-icons.mjs`. A chemist checks all six molecules before launch.
+
+### Colours
+
+The same as the molecule viewer.
+
+| Atom | Light theme | Dark theme |
+| --- | --- | --- |
+| Carbon | Navy #23466A | Steel blue #6F8FAD |
+| Oxygen | Teal #00A494 | Light teal #19B8A7 |
+| Nitrogen | Steel #8B9DAE | Pale grey #D9E2EA |
+| Hydrogen | Pale #F3F6F7 with a thin steel edge | White #FFFFFF |
+
+### Optional: one picture for the 404 page
+
+Only if you prefer a photograph behind the numbers. The page uses plain warm white, which I recommend keeping.
+
+| Field | Value |
+| --- | --- |
+| Asset ID | INT-404-02 |
+| File | `public/images/errors/not-found-missing-grain.webp` |
+| Size and ratio | 2400 x 1350, 16:9 |
+
+```text
+Studio macro photograph from directly above. A perfectly neat grid of small white crystalline grains on a warm white surface, evenly spaced. One place in the grid is empty, right of centre. Soft daylight from the left, about 5600K, short soft shadows falling to the right. Neutral whites, very low contrast, calm and precise. The left half is kept quiet for text. 100mm macro lens, everything in focus. Horizontal 16:9.
+```
+
+Negative prompt:
+
+```text
+text, letters, numbers, logo, watermark, pills, capsules, tablets, glow, lens flare, blue tint on whites, CGI, 3D render, illustration
+```

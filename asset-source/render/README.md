@@ -2,42 +2,37 @@
 
 The hero is a set of still frames that change as the visitor scrolls. This folder makes them. Run every command from the project folder.
 
-## Using your clips from Flow
+## The film
 
-Each clip is 8 seconds here. If yours is a different length, change the `8`.
+`stills.py` makes every frame from the six hero pictures in `asset-source/images/home/hero/`. No video is involved, so there is no watermark. It needs Python with numpy, scipy and Pillow, which the ComfyUI setup on this PC already has.
 
-```powershell
-mkdir asset-source/videos/frames/wide
-```
-
-```powershell
-ffmpeg -i asset-source/videos/home/home-hero-sequence-a.mp4 -vf "fps=67/8" -frames:v 67 asset-source/videos/frames/wide/frame-%04d.png
-```
-
-```powershell
-ffmpeg -i asset-source/videos/home/home-hero-sequence-b.mp4 -vf "fps=30/8" -frames:v 30 -start_number 68 asset-source/videos/frames/wide/frame-%04d.png
-```
-
-For phones, use the two `-tall` clips with 34 and 14 frames, starting the second at 35.
-
-Then, in order:
-
-1. Add the last frames, 98 to 120 (49 to 60 on phones). They enlarge the flat crystal face in the middle of the crystal picture until it fills the frame with `#dbe4ea`.
-2. Compress the film and the molecule frames together:
+1. Draw the frames, 120 wide and 60 tall. Each part of a set can run in its own terminal: `0/2` in one and `1/2` in the other. One part needs about 0.6 GB of memory.
 
    ```powershell
-   node asset-source/render/encode.mjs wide asset-source/videos/frames/wide <lattice folder>
+   & "E:\Personal Projects\comfy\venv\Scripts\python.exe" asset-source/render/stills.py wide asset-source/videos/frames/wide all 0/1
    ```
 
-3. Replace the stills in `public/images/home/hero/` (`range`, `range-tall`, `dish`, `crystals`).
-4. Correct the ruler. Its numbers match the stand-in camera, so measure the new pictures and update `SPANS` and `zoom()` in `src/components/media/zoom.ts`, then run `npm run check:scale`.
-5. Set `standIn: false` under `hero` in `src/content/home.ts`. The "Stand-in film" tag disappears.
+   ```powershell
+   & "E:\Personal Projects\comfy\venv\Scripts\python.exe" asset-source/render/stills.py tall asset-source/videos/frames/tall all 0/1
+   ```
 
-`encode.mjs` empties the matching `public/images/home/hero/sequence-*` folder before it writes.
+   To look at single moments, give times from 0 to 1 instead of `all 0/1`.
 
-## Making the stand-in film again
+2. Compress them. The molecule frames already on the site stay in place.
 
-`render.mjs` draws `film.ts` and the molecule scene in Chrome. It needs a folder where `esbuild` and `puppeteer-core` are installed. They are not part of the website, so point `TOOLS` at that folder.
+   ```powershell
+   node asset-source/render/encode.mjs wide asset-source/videos/frames/wide
+   ```
+
+   ```powershell
+   node asset-source/render/encode.mjs tall asset-source/videos/frames/tall
+   ```
+
+**With new pictures,** measure them again: the numbers at the top of `stills.py` say where the peak, the heap, the rim and the flat crystal are. Frame widths in millimetres are `SPANS` in `src/components/media/zoom.ts`, shared with the ruler on the page. Then run `npm run check:scale`, and replace `range`, `range-tall`, `dish` and `crystals` in `public/images/home/hero/`.
+
+## The molecule frames
+
+`render.mjs` draws the crystal in Chrome for screens that do not run it live. It needs a folder where `esbuild` and `puppeteer-core` are installed. They are not part of the website, so point `TOOLS` at that folder.
 
 ```powershell
 $env:TOOLS = "C:\path\to\tools"
@@ -45,9 +40,9 @@ $env:TOOLS = "C:\path\to\tools"
 
 | Set | Command |
 | --- | --- |
-| Film, wide | `node asset-source/render/render.mjs film 1600 900 64 <folder> all 120 0/1` |
-| Film, tall | `node asset-source/render/render.mjs film 720 1280 64 <folder> all 60 0/1` |
-| Molecules, wide | `node asset-source/render/render.mjs lattice 1600 900 1 <folder> all 30 0/1` |
-| Molecules, tall | `node asset-source/render/render.mjs lattice 720 1280 1 <folder> all 30 0/1` |
+| Wide | `node asset-source/render/render.mjs 1600 900 <folder> all 30 0/1` |
+| Tall | `node asset-source/render/render.mjs 720 1280 <folder> all 30 0/1` |
 
-To share the work between two terminals, run one with `0/2` and the other with `1/2`.
+Then give that folder to `encode.mjs` after the film folder. It empties the matching `public/images/home/hero/sequence-*` folder first.
+
+The first film, drawn entirely by computer, is in the git history as `film.ts`.

@@ -1,21 +1,27 @@
 // Launch gate: fails while any placeholder is still waiting for a company fact.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 
-const home = readFileSync("src/content/home.ts", "utf8");
 const site = readFileSync("src/config/site.ts", "utf8");
-const navigation = readFileSync("src/config/navigation.ts", "utf8");
 
-const code = home.replace(/\/\*[\s\S]*?\*\//g, "");
-const open = [
-  ...[...code.matchAll(/"[^"\n]*(\[[^\]"\n]+\])[^"\n]*"/g)].map((m) => `Text to confirm: ${m[1]}`),
+/** Everything in one content file that still waits for a company fact. */
+const read = (file) => {
+  const code = readFileSync(`src/content/${file}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   // Each flag is reported under the closest name, label or title above it.
-  ...[...code.matchAll(/sample: true/g)].map((m) => `Sample fact: ${[...code.slice(0, m.index).matchAll(/(?:name|label|title): "([^"]+)"/g)].at(-1)[1]}`),
-  ...[...code.matchAll(/standIn\("[^"]+", "([^"]+)"/g)].map((m) => `Stand-in photo: ${m[1]}`),
-  ...(code.includes("standIn: true") ? ["Hero film is still the 3D stand-in"] : []),
-  ...[...site.matchAll(/^ {2}(email|phone|whatsapp|address): ""/gm)].map((m) => `Contact detail missing: ${m[1]}`),
+  const owner = (index) => [...code.slice(0, index).matchAll(/(?:name|label|title): "([^"]+)"/g)].at(-1)?.[1] ?? "see file";
+  return [
+    ...[...code.matchAll(/"[^"\n]*(\[[^\]"\n]+\])[^"\n]*"/g)].map((m) => `Text to confirm: ${m[1]}`),
+    ...[...code.matchAll(/sample: true/g)].map((m) => `Sample fact: ${owner(m.index)}`),
+    ...[...code.matchAll(/standIn\("[^"]+", "([^"]+)"/g)].map((m) => `Stand-in photo: ${m[1]}`),
+    ...[...code.matchAll(/draftOnly\("[^"]+", "([^"]+)"/g)].map((m) => `Generated picture, needs a real photo: ${m[1]}`),
+  ].map((line) => `${file}: ${line}`);
+};
+
+const open = [
+  ...readdirSync("src/content").flatMap(read),
+  ...[...site.matchAll(/^ {2}(email|phone|address): ""/gm)].map((m) => `Contact detail missing: ${m[1]}`),
   ...[...site.matchAll(/^ {2}(email|phone): "[^"]*(?:example\.com|00000)[^"]*"/gm)].map((m) => `Sample contact detail: ${m[1]}`),
   ...[...site.matchAll(/label: "([^"]+)", href: ""/g)].map((m) => `Social link missing: ${m[1]}`),
-  ...[...navigation.matchAll(/^ {2}(\w+): null/gm)].map((m) => `Page not built: ${m[1]}`),
+  ...(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ? [] : ["WhatsApp number missing: set NEXT_PUBLIC_WHATSAPP_NUMBER here and in Vercel"]),
   ...(site.includes("draft: true") ? ["site.draft is still true, so search engines are blocked"] : []),
 ];
 

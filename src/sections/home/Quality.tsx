@@ -1,4 +1,4 @@
-import { PageLink } from "@/components/ui/PageLink";
+import Link from "next/link";
 import { quality } from "@/content/home";
 import { Chromatogram } from "./Chromatogram";
 import { DocumentRequest } from "./DocumentRequest";
@@ -24,7 +24,9 @@ export function Quality() {
             ))}
           </dl>
           <p className="mt-10 text-muted">
-            <PageLink page="quality">Quality and compliance</PageLink>
+            <Link href="/quality" className="link inline-block py-2 font-semibold">
+              Quality and compliance
+            </Link>
           </p>
         </div>
         <div className="lg:col-span-6">

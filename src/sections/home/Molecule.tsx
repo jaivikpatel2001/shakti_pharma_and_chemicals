@@ -119,6 +119,7 @@ export function Molecule() {
         <div
           ref={box}
           className={`relative -mx-(--gutter) mt-6 aspect-2/1 lg:mx-0 lg:-mt-16 lg:aspect-auto lg:h-[min(56svh,38rem)] ${live ? "cursor-grab touch-pan-y active:cursor-grabbing" : ""}`}
+          data-cursor={live ? "rotate" : undefined}
           {...(live && {
             role: "slider",
             tabIndex: 0,
