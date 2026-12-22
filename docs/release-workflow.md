@@ -35,6 +35,8 @@ What to send the client: [staging-client-review.md](staging-client-review.md).
 
 Only after the client has approved staging, and the [launch checklist](deployment.md#launch-checklist) is done.
 
+The first time, also do the steps in [Publish the live website](deployment.md#publish-the-live-website). Until then Vercel skips `main`.
+
 1. Open a pull request on GitHub from `staging` to `main`.
 2. Check the list of changes.
 3. Merge it. Vercel updates the live website.

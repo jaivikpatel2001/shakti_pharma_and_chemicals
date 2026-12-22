@@ -2,12 +2,32 @@
 
 Newest first. Times are India Standard Time. Add an entry after every significant milestone.
 
+## 2026-12-23 00:30: Only the homepage is open, and staging is set up
+
+**Completed**
+- One file opens and closes pages: `src/config/page-visibility.ts`. Only the homepage is open.
+- A closed page shows "coming soon", with its text left out of the published page. Your own computer still shows every page.
+- Settings are checked before every build: `src/config/environment.ts`. A missing or wrong one stops the build.
+- Basic security headers, and staging is hidden from search engines.
+- The homepage no longer sends the whole product catalogue to the visitor's browser.
+- Commit and push of the `staging` branch, and a Vercel project for it.
+
+**Tested**
+- Ten small tests: `npm test`.
+- `check:seo` on a staging build: the homepage is fine, 20 closed pages linked from it show only "coming soon".
+- 287 sentences from closed pages searched for in the published pages: only menu texts and article titles that the homepage shows anyway.
+- No accessibility errors on the new page at 320, 390, 1024 and 1440px.
+
+**Decisions**
+- Closed pages say "coming soon" instead of answering 404, and stay in the menus.
+- Only `staging` is deployed. Vercel skips every other branch, and Production has no settings, so nothing can go live by accident.
+
 ## 2026-12-22 23:42: Prompts for the last pictures, and a deployment plan
 
 **Completed**
 - [remaining-image-prompts.md](remaining-image-prompts.md): one prompt for each of the 27 stand-in photos.
 - Stand-in photos load straight from Unsplash. The site's resizer gave up on slow ones and left blanks, for example two on the Quality page.
-- [environments-and-visibility-plan.md](environments-and-visibility-plan.md): page visibility, environments, Git and Vercel. A plan only. Nothing is built, pushed or deployed.
+- A plan for page visibility, environments, Git and Vercel. Built the next day, so the plan itself was removed.
 
 ## 2026-12-22 22:31: Briefs 2 and 3 built
 
@@ -206,4 +226,7 @@ The client brief changed to a cinematic, scroll-driven homepage. This entry cove
 - [ ] Where the contact form should deliver enquiries
 - [ ] Wave 2 images for the other pages
 - [ ] Checks on real phones, Safari, Firefox and a screen reader
-- [ ] Hosting account and domain
+- [ ] Welcome sound: the MP3 is still to come. Browsers play it only after the visitor's first click or tap
+- [ ] Domain, and the Pro plan on Vercel before launch
+- [ ] Decide whether the GitHub repository should be private
+- [ ] Open the other pages one by one as their facts and photos arrive
