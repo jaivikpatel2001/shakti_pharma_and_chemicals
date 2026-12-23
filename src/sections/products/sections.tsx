@@ -2,7 +2,6 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Formula } from "@/components/ui/Formula";
 import { Photo } from "@/components/ui/Photo";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { categories, findProduct, madeFrom, productPath, range, type Category, type Product, inSentence } from "@/content/catalogue";
 
 /** Two large pictures, then three. */
@@ -53,7 +52,6 @@ export function CategoryProducts({ category }: { category: Category }) {
           </li>
         ))}
       </ul>
-      {category.sample && <SampleNote className="mt-6 text-muted" />}
     </section>
   );
 }
@@ -151,7 +149,6 @@ export function ProductDetail({ product, category }: { product: Product; categor
             </li>
           ))}
         </ul>
-        {category.sample && <SampleNote className="mt-10 text-muted" />}
       </div>
     </section>
   );

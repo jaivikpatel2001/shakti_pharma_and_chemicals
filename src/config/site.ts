@@ -1,27 +1,27 @@
+import { sample } from "../lib/sample";
 import { environment } from "./environment";
 
 /**
  * Company facts used across the whole site.
- * Empty strings and samples are facts the company has not supplied yet: fill them in here and
- * every header, footer, button and link picks them up.
+ * A value inside sample() was made up. Replace it here and every header, footer, button and link picks it up.
  */
 export const site = {
   name: "Shakti Pharma & Chemicals",
   url: environment.url,
   description:
-    "Active pharmaceutical ingredients, excipients, intermediates and solvents for pharmaceutical manufacturers.",
+    "Pharmaceutical raw materials, made in our own plant or sourced from qualified makers: active ingredients, excipients, intermediates and solvents.",
 
-  /** While true: photos are tagged as stand-ins, sample facts are labelled, search engines are kept out. */
+  /** While true: photos are tagged as stand-ins, the footer says the details are samples, search engines are kept out. */
   draft: true,
 
-  /** Samples: example.com belongs to nobody, and the number is all zeros. */
-  email: "hello@example.com",
-  phone: "+91 00000 00000",
+  /** Samples that can reach nobody: .example is reserved, and no Indian line starts with zeros. */
+  email: sample("hello@shaktipharma.example"),
+  phone: sample("+91 265 000 5678"),
   whatsapp: environment.whatsapp,
-  address: "",
+  address: sample("204 Sample Business Park, Vadodara 390000, Gujarat, India"),
   social: [
-    { label: "LinkedIn", href: "" },
-    { label: "YouTube", href: "" },
+    { label: "LinkedIn", href: sample("https://www.linkedin.com/") },
+    { label: "YouTube", href: sample("https://www.youtube.com/") },
   ],
 };
 

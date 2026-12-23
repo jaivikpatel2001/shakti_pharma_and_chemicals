@@ -49,7 +49,7 @@ function Bar({ path, navigation }: Props & { path: string }) {
     >
       <div
         data-theme={over ? "dark" : undefined}
-        className={`wrap flex items-center justify-between gap-6 text-ink transition-[height] duration-300 ease-out ${over ? "on-dark" : ""} ${
+        className={`wrap flex items-center justify-between gap-4 text-ink 2xl:gap-6 transition-[height] duration-300 ease-out ${over ? "on-dark" : ""} ${
           scrolled ? "h-16" : "h-20"
         }`}
       >
@@ -76,7 +76,7 @@ function Bar({ path, navigation }: Props & { path: string }) {
                           const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
                           setOpen(open === item.label && !mouse ? null : item.label);
                         }}
-                        className="flex items-center gap-1 whitespace-nowrap px-2.5 text-[0.9375rem] font-medium hover:text-action 2xl:px-3.5 aria-expanded:text-action"
+                        className="flex items-center gap-1 whitespace-nowrap px-2 text-sm font-medium hover:text-action min-[90rem]:px-2.5 min-[90rem]:text-[0.9375rem] 2xl:px-3.5 aria-expanded:text-action"
                       >
                         {item.label}
                         <ChevronDown
@@ -85,7 +85,7 @@ function Bar({ path, navigation }: Props & { path: string }) {
                         />
                       </button>
                     ) : (
-                      <Link href={item.href} className="flex items-center whitespace-nowrap px-2.5 text-[0.9375rem] font-medium hover:text-action 2xl:px-3.5">
+                      <Link href={item.href} className="flex items-center whitespace-nowrap px-2 text-sm font-medium hover:text-action min-[90rem]:px-2.5 min-[90rem]:text-[0.9375rem] 2xl:px-3.5">
                         {item.label}
                       </Link>
                     )}

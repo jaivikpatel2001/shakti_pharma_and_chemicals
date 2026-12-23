@@ -4,7 +4,6 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Photo } from "@/components/ui/Photo";
-import { SampleNote } from "@/components/ui/SampleNote";
 import type { summaries } from "@/content/catalogue";
 
 export function Products({ title, items }: { title: string; items: typeof summaries }) {
@@ -90,7 +89,6 @@ export function Products({ title, items }: { title: string; items: typeof summar
             Full product list
           </Link>
         </p>
-        {items.some((item) => item.sample) && <SampleNote className="mt-2 text-muted" />}
       </div>
     </section>
   );

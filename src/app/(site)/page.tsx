@@ -10,6 +10,7 @@ import { Molecule } from "@/sections/home/Molecule";
 import { Products } from "@/sections/home/Products";
 import { Quality } from "@/sections/home/Quality";
 import { Research } from "@/sections/home/Research";
+import { Routes } from "@/sections/home/Routes";
 import { Sustainability } from "@/sections/home/Sustainability";
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
     <>
       <Hero />
       <Introduction />
+      <Routes />
       <Products title={range.title} items={summaries} />
       <Molecule />
       <Manufacturing />

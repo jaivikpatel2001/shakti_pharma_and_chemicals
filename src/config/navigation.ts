@@ -17,21 +17,32 @@ const items: NavItem[] = [
     ],
   },
   {
-    label: "Manufacturing",
-    href: "/manufacturing",
-    note: "How a batch is made, and the places where it happens.",
-    children: [
-      { label: "Process", href: "/manufacturing", note: "The five stages of a batch" },
-      { label: "Facilities", href: "/manufacturing/facilities", note: "Production, laboratories, utilities and storage" },
-    ],
-  },
-  {
     label: "Products",
     href: "/products",
     note: "Raw materials for pharmaceutical manufacturers, in five categories.",
     children: [
       { label: "All products", href: "/products", note: "Search by name or CAS number" },
       ...categories.map(({ id, name, text }) => ({ label: name, href: `/products/${id}`, note: text })),
+    ],
+  },
+  {
+    label: "Supply",
+    href: "/sourcing",
+    note: "Materials from makers we have checked, and the way they reach you.",
+    children: [
+      { label: "Sourcing", href: "/sourcing", note: "How a maker gets approved" },
+      { label: "Supply and logistics", href: "/supply", note: "Orders, storage, papers and transport" },
+      { label: "Offer us a material", href: "/sourcing#makers", note: "For makers who want to supply through us" },
+    ],
+  },
+  {
+    label: "Manufacturing",
+    href: "/manufacturing",
+    note: "How a batch is made, where it happens and how a process gets there.",
+    children: [
+      { label: "Process", href: "/manufacturing", note: "The five stages of a batch" },
+      { label: "Facilities", href: "/manufacturing/facilities", note: "Production, laboratories, utilities and storage" },
+      { label: "Research and development", href: "/research", note: "From laboratory bench to plant" },
     ],
   },
   {
@@ -43,7 +54,6 @@ const items: NavItem[] = [
       { label: "Request documents", href: "/quality#documents", note: "Build your supplier approval file" },
     ],
   },
-  { label: "R&D", href: "/research" },
   {
     label: "Sustainability & CSR",
     href: "/sustainability",

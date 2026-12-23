@@ -1,7 +1,6 @@
 import { NextStep } from "@/components/common/NextStep";
 import { PageHero } from "@/components/common/PageHero";
-import { SampleNote } from "@/components/ui/SampleNote";
-import { categories, range } from "@/content/catalogue";
+import { range } from "@/content/catalogue";
 import { pageMeta } from "@/lib/meta";
 import { isPageEnabled } from "@/lib/pages";
 import { ComingSoon } from "@/sections/ComingSoon";
@@ -19,7 +18,6 @@ export default function Products() {
       <section id="find" className="wrap pb-[clamp(4.5rem,10vw,10rem)] pt-10 lg:pt-14">
         <h2 className="sr-only">Find a product</h2>
         <Finder />
-        {categories.some((category) => category.sample) && <SampleNote className="mt-12 text-muted" />}
       </section>
       <Categories />
       <NextStep href="/quality" label="See how each batch is tested" text="What we check, and the documents you can ask for." />

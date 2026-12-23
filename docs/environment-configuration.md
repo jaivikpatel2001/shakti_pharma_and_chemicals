@@ -6,8 +6,8 @@ The website runs in three places. The same code runs in each, and a few settings
 | --- | --- | --- | --- |
 | Git branch | Any | `staging` | `main` |
 | Vercel environment | None | Preview | Production |
-| Pages | All open | Only those set to `true` | Only those set to `true` |
-| Search engines | Blocked | Always blocked | Allowed once `site.draft` is `false` |
+| Pages | All open | Only those set to `true` | The launch page until the opening, then only those set to `true` |
+| Search engines | Blocked | Always blocked | Allowed after the opening |
 | Sample notes | Shown | Shown until `site.draft` is `false` | Shown until `site.draft` is `false` |
 | Works offline | No | Yes | Yes |
 
@@ -16,12 +16,17 @@ The website runs in three places. The same code runs in each, and a few settings
 | Name | Your computer | Staging | Live website | Needed |
 | --- | --- | --- | --- | --- |
 | `NEXT_PUBLIC_APP_ENV` | `development` | `staging` | `production` | Yes |
-| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | The staging address | The real address | Yes |
+| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | `https://staging.shakti-pharma.com` | `https://shakti-pharma.com` | Yes |
+| `NEXT_PUBLIC_LAUNCH_AT` | Empty | Empty | The opening, such as `2030-01-31T10:00:00+05:30` | Before the opening |
+| `NEXT_PUBLIC_LAUNCH_TIMEZONE` | Empty | Empty | Empty means `Asia/Kolkata` | No |
+| `NEXT_PUBLIC_LAUNCH_EXPERIENCE` | Empty | Empty | `false` leaves out ribbon and confetti | No |
+| `NEXT_PUBLIC_LAUNCH_PREVIEW` | Empty | Empty | `true` lets anyone open `/launch` on the live website | No |
+| `LAUNCH_OVERRIDE` | Empty | Empty | `open` or `hold`, for emergencies | No |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Empty | Empty | Digits only, with country code | No |
 | `NEXT_PUBLIC_GA_ID` | Empty | Empty | Google Analytics ID | No |
 | `GOOGLE_SITE_VERIFICATION` | Empty | Empty | Search Console code | No |
 
-`npm run dev` works without any settings.
+`npm run dev` works without any settings. The launch settings are explained in [launch.md](launch.md).
 
 **Every name that starts with `NEXT_PUBLIC_` can be read by visitors.** Never put a password, key or token in one. This website needs no secrets today.
 
@@ -60,7 +65,7 @@ The second and third matter most: without them, one forgotten setting could show
 
 ## How search engines are kept out
 
-Staging is blocked in three ways: `robots.txt`, a tag in every page, and a response header on every file. The live website is blocked the same way until `site.draft` in `src/config/site.ts` is `false`.
+Staging is blocked in three ways: `robots.txt`, a tag in every page, and a response header on every file. On the live website the launch page carries the same tag and header until the opening. `robots.txt` stays open there, because a search engine has to read the page to see the tag.
 
 ## Security headers
 

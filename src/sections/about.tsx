@@ -1,5 +1,4 @@
 import { Photo } from "@/components/ui/Photo";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { journey, leadership, promises, purpose, story } from "@/content/about";
 
 export function Story() {
@@ -12,7 +11,6 @@ export function Story() {
           {story.body.map((text) => (
             <p key={text}>{text}</p>
           ))}
-          {story.sample && <SampleNote className="text-muted" />}
         </div>
       </div>
     </section>
@@ -31,7 +29,6 @@ export function Purpose() {
             <p className="statement mt-3">{item.text}</p>
           </div>
         ))}
-        {purpose.sample && <SampleNote className="text-muted lg:col-span-12" />}
       </div>
     </section>
   );
@@ -49,7 +46,6 @@ export function Promises() {
           </li>
         ))}
       </ul>
-      {promises.sample && <SampleNote className="mt-12 text-muted lg:ml-[25%]" />}
     </section>
   );
 }
@@ -61,13 +57,13 @@ export function Journey() {
         <h2 className="title">{journey.title}</h2>
         <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
           {journey.items.map((item) => (
-            <li key={item.year} className="border-t-4 border-brand-teal pt-5">
+            <li key={item.text} className="border-t-4 border-brand-teal pt-5">
               <p className="text-[clamp(2.5rem,1.6rem+2.6vw,4.5rem)] font-medium leading-none tracking-[-0.04em]">{item.year}</p>
               <p className="mt-4 max-w-60 text-muted">{item.text}</p>
             </li>
           ))}
         </ol>
-        {journey.sample && <SampleNote className="mt-12 text-muted" />}
+        <p className="mt-12 text-muted">{journey.note}</p>
       </div>
     </section>
   );

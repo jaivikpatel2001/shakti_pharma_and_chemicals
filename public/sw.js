@@ -17,7 +17,7 @@ async function keep(name, key, response, limit) {
 /** Saves the offline page with every file it needs, and drops the files of an older release. */
 async function saveOffline() {
   const response = await fetch("/offline", { cache: "no-store" });
-  if (!response.ok) throw new Error("No offline page");
+  if (!response.ok || response.redirected) throw new Error("No offline page"); // Closed: every address leads to the launch page.
   const html = await response.clone().text();
   const files = [...new Set(html.match(/\/_next\/static\/[^"'\\\s)<]+/g))];
   const cache = await caches.open(OFFLINE);

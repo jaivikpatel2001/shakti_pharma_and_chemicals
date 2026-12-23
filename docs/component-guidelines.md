@@ -23,10 +23,9 @@
 | `Crumbs` | The path above a title, with search-engine data |
 | `Formula` | Writes a chemical formula with real subscripts |
 | `Logo` | Traced 1:1 from the client's vector file. Do not redraw. Colours come from `--logo-*` |
-| `SampleNote` | One line under a section whose facts are samples. Gone when `site.draft` is false |
 | `Loop` | A decorative Lottie loop. See [animations.md](animations.md) |
 | `Preloader` | Used once, in the layout. See [animations.md](animations.md) |
-| `CountUp` | Shows XX until a real number is supplied |
+| `CountUp` | Counts a number up once, when it comes into view |
 | `Header` | Menu panels sit right after their button so Tab moves into them. Escape closes and returns focus |
 | `WhatsAppButton`, `ScrollToTop` | Fixed slots, so neither moves when the other appears |
 

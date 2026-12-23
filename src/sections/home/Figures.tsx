@@ -1,6 +1,5 @@
 import { CountUp } from "@/components/animations/CountUp";
 import { Photo } from "@/components/ui/Photo";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { figures, site } from "@/content/home";
 
 /** The figures stand in the sky of the picture. The section colour is that sky, sampled from the top of each photo. */
@@ -13,7 +12,7 @@ export function Figures() {
       </div>
       <div className="wrap relative">
         <h2 className="sr-only">The company at a glance</h2>
-        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[repeat(4,1fr)_1.3fr]">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-5">
           {figures.map((figure) => (
             <div key={figure.label} className="flex flex-col-reverse justify-end gap-2">
               <dt className="max-w-[11rem] font-medium">{figure.label}</dt>
@@ -23,7 +22,6 @@ export function Figures() {
             </div>
           ))}
         </dl>
-        {figures.some((figure) => figure.sample) && <SampleNote className="mt-8 font-medium" />}
       </div>
     </section>
   );

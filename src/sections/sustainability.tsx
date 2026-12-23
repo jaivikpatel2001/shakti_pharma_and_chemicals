@@ -1,7 +1,6 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { Loop } from "@/components/animations/Loop";
 import { Photo } from "@/components/ui/Photo";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { community, measures, solvent, water, workingWell } from "@/content/sustainability";
 
 export function Water() {
@@ -11,7 +10,7 @@ export function Water() {
       <div className="px-(--gutter) lg:col-span-5 lg:pl-16 lg:pr-[max(var(--gutter),calc(50vw-45rem))]">
         <h2 className="title">{water.title}</h2>
         <p className="lead mt-5 max-w-md text-muted">{water.text}</p>
-        {water.sample && <SampleNote className="mt-5 text-muted" />}
+        <p className="mt-5 text-muted">{water.note}</p>
       </div>
     </section>
   );
@@ -45,7 +44,7 @@ export function Solvent() {
             );
           })}
         </ol>
-        {solvent.sample && <SampleNote className="mt-10 font-medium" />}
+        <p className="mt-10 font-medium">{solvent.note}</p>
       </div>
     </section>
   );
@@ -56,14 +55,14 @@ export function WorkingWell() {
     <section className="section wrap">
       <h2 className="sr-only">Energy and safety</h2>
       <dl className="grid gap-x-16 gap-y-14 md:grid-cols-2">
-        {workingWell.map((item, i) => (
+        {workingWell.items.map((item, i) => (
           <div key={item.name} className={i % 2 ? "md:pt-24" : ""}>
             <dt className="title">{item.name}</dt>
             <dd className="lead mt-4 max-w-md text-muted">{item.text}</dd>
           </div>
         ))}
       </dl>
-      {workingWell.some((item) => item.sample) && <SampleNote className="mt-14 text-muted" />}
+      <p className="mt-14 text-muted">{workingWell.note}</p>
     </section>
   );
 }
@@ -82,10 +81,7 @@ export function Community() {
             </div>
           ))}
         </dl>
-        <div className="mt-12 space-y-2 text-muted lg:ml-[33.333%]">
-          <p>{community.note}</p>
-          {community.sample && <SampleNote />}
-        </div>
+        <p className="mt-12 text-muted lg:ml-[33.333%]">{community.note}</p>
       </div>
     </section>
   );

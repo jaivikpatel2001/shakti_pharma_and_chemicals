@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { Preloader } from "@/components/animations/Preloader";
@@ -18,7 +19,7 @@ import { shareImages } from "@/lib/meta";
 import { isPageEnabled } from "@/lib/pages";
 import { JsonLd, siteSchema } from "@/lib/schema";
 import { BAR } from "@/lib/theme";
-import "./globals.css";
+import "../globals.css";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -28,7 +29,7 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `Pharmaceutical raw material manufacturer in India | ${site.name}`, template: `%s | ${site.name}` },
+  title: { default: `Pharma raw material supplier and manufacturer in India | ${site.name}`, template: `%s | ${site.name}` },
   description: site.description,
   alternates: { canonical: "/" },
   openGraph: { type: "website", siteName: site.name, title: site.name, description: site.description, url: "/", images: shareImages },
@@ -47,7 +48,7 @@ const firstPaint = `(function(d){addEventListener("beforeinstallprompt",function
 if(t=="dark"){d.setAttribute("data-theme",t);document.querySelector("meta[name=theme-color]").content="${BAR.dark}"}}catch(e){}
 if(matchMedia("(prefers-reduced-motion: no-preference)").matches&&!(navigator.connection&&navigator.connection.saveData)){d.setAttribute("data-film","");d.setAttribute("data-loading","")}})(document.documentElement)`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-theme="light" className={archivo.variable} suppressHydrationWarning>
       <head>

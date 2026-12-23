@@ -211,7 +211,7 @@ export function Hero() {
                 Request a quote
               </Link>
               <a href="#products" className="btn btn-line bg-deep max-sm:px-4">
-                See what we make
+                See what we supply
               </a>
             </div>
           </div>

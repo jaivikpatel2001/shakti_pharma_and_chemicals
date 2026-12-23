@@ -2,6 +2,47 @@
 
 Newest first. Times are India Standard Time. Add an entry after every significant milestone.
 
+## 2026-12-23 16:00: Launch page, and the website closed until Healthcare is delivered
+
+**Completed**
+- A launch page with a countdown, a ribbon that is cut, confetti and a sunrise. The server decides when the website opens: [launch.md](launch.md).
+- Until then every address leads to it, and search engines are kept out.
+- Pages moved to `src/app/(site)`, so the launch page carries nothing of the website.
+- Staging and the live website have their own domains: [deployment.md](deployment.md).
+
+**Checks**
+- Built with a test date and moved clocks: before, at and after the opening, held back, and opened by hand. No page could be reached early, unknown addresses answer 404.
+
+**Decisions**
+- Shakti Healthcare is delivered first, so every switch here is `false`, the homepage too.
+- The launch date is not set. It has to come from the company.
+
+## 2026-12-23 13:20: Sample details everywhere, and a list for the client
+
+**Completed**
+- Every "[00]", "[Year]" and "to confirm" note is replaced by a made-up detail, so the site can be judged as a whole. Each one is marked with `sample()` in the code.
+- The small "Sample data" lines in the pages are gone. One note in the footer says it for the whole site.
+- `npm run check:content` lists every sample with its file and line.
+- [Client list](client-details.md) with 64 items, and a Word copy to send.
+
+**Decisions**
+- Certificates, email and telephone number are samples nobody can mistake for real ones or reach.
+- Search engines stay blocked while `site.draft` is true.
+
+## 2026-12-23 12:20: Repositioned as supplier, sourcing company and manufacturer
+
+**Completed**
+- Two new pages: `/sourcing` (when we source, how a maker is approved, which papers follow the material, how a maker can offer a material) and `/supply` (an order step by step, storage, papers for India and export).
+- A new homepage section, "Some we make. Some we source. All of it is checked."
+- Menu: Products and Supply (sourcing, logistics, offering a material) come before Manufacturing. R&D moved under Manufacturing.
+- Hero, introduction, products, about, careers, quality, sustainability and contact text now cover both sides of the business. The contact form has a new subject, "Offer a material to us".
+
+**Decisions**
+- Invented sample numbers, years, countries, CSR projects and environmental claims are gone. "[00]", "[Year]" and bracketed notes mark what the company must supply.
+- Practice on the sourcing page follows ICH Q7, section 17. The company still has to sign it off.
+- Both pages are closed on staging, like all others except the homepage.
+- Shakti Healthcare is a separate website for the manufacturing company. The two share no pictures, text or code.
+
 ## 2026-12-23 00:30: Welcome voice, and staging opens without a login
 
 **Completed**
@@ -232,9 +273,9 @@ The client brief changed to a cinematic, scroll-driven homepage. This entry cove
 
 - [ ] Image 9, Intermediates
 - [ ] Download the two LottieFiles animations, see `animations.md`
-- [ ] Company facts, contact details and photographs: run `npm run check:content` for the list
+- [ ] Send [the client list](client-details.docx) and replace the samples: `npm run check:content` shows what is left
 - [ ] A chemist's check of the product data in `src/content/catalogue.ts`
-- [ ] Sign-off on the draft manufacturing, quality and CSR text
+- [ ] Sign-off on the draft sourcing, supply, manufacturing, quality and CSR text
 - [ ] Which materials the company makes itself and which it trades
 - [ ] Google Analytics and Search Console IDs, and a lawyer's check of the analytics notice
 - [ ] Where the contact form should deliver enquiries

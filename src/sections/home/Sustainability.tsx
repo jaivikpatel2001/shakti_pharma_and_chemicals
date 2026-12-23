@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { Loop } from "@/components/animations/Loop";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { sustainability } from "@/content/home";
 
 export function Sustainability() {
   return (
     <section id="sustainability" className="on-dark section relative overflow-hidden bg-field text-on-field">
-      {/* Water, the first of the three topics. Wide screens only: on a phone it would sit behind the text. */}
+      {/* Water, the first of the topics. Wide screens only: on a phone it would sit behind the text. */}
       <Loop src="/animations/ripple.json" className="absolute -bottom-72 -left-40 hidden size-176 opacity-60 lg:block" />
       <div className="wrap relative">
         <h2 className="display max-w-[15ch]">{sustainability.title}</h2>
@@ -24,7 +23,7 @@ export function Sustainability() {
               Sustainability and CSR
             </Link>
           </p>
-          {sustainability.topics.some((topic) => topic.sample) && <SampleNote className="mt-2 font-medium" />}
+          <p className="mt-2 font-medium">{sustainability.note}</p>
         </div>
       </div>
     </section>

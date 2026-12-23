@@ -1,3 +1,4 @@
+import { sample } from "@/lib/sample";
 import { made, type Photo } from "./photo";
 
 export type Article = {
@@ -13,7 +14,7 @@ export type Article = {
 export const insights = {
   title: "Insights for buyers",
   lead: "Short, practical reading for people who buy and approve pharmaceutical materials.",
-  note: "[Draft articles for technical review. Author and date to confirm]",
+  note: sample("Written and checked by our quality team, December 2026."),
 };
 
 /** Regulatory statements were checked against the listed sources on 22 December 2026. */

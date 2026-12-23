@@ -7,7 +7,9 @@ home: true,      // open
 careers: false,  // shows "coming soon"
 ```
 
-**Today only the homepage is open.**
+**Today every page is closed, the homepage too.** Shakti Healthcare goes to the client first. Pharma follows.
+
+`home` is special: while it is `false` the whole website is closed, and every address shows the [launch page](launch.md). Set it to `true` first, then open the other pages one by one.
 
 ## What visitors see
 
@@ -15,6 +17,7 @@ careers: false,  // shows "coming soon"
 | --- | --- | --- | --- |
 | `true` | The page | The page | The page |
 | `false` | **The page** | Coming soon | Coming soon |
+| `home: false` | **The page** | The launch page, for every address | The launch page, for every address |
 | An address that does not exist | 404 | 404 | 404 |
 
 ## Open or close a page
@@ -46,13 +49,13 @@ Example: to show the APIs, set both `products: true` and `apis: true`.
 - Its text is not in the published page, nor in the data Next.js loads on a click.
 - While `products` is closed, the product search disappears from the menu and the 404 page.
 
-The homepage still introduces every topic, because the homepage itself is open.
+Once it is open, the homepage introduces every topic, also those whose pages are still closed.
 
 **This is not a lock.** It decides what visitors see. Script files for a closed page still exist on the server without a link to them, and anyone who can open the GitHub repository can read everything. Never use a switch to keep something secret.
 
 ## Add a new page
 
-1. Create the page in `src/app`.
+1. Create the page in `src/app/(site)`.
 2. Add its name to `page-visibility.ts`.
 3. Add its address to `ADDRESSES` in [src/lib/pages.ts](../src/lib/pages.ts). TypeScript stops the build until steps 2 and 3 match.
 4. Add its address to [src/lib/paths.ts](../src/lib/paths.ts), so the sitemap can list it.

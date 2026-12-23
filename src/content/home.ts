@@ -2,17 +2,17 @@
  * Homepage copy and images. Products come from catalogue.ts and articles from insights.ts.
  *
  * The same rules hold for every file in this folder:
- * `sample: true` marks realistic stand-in facts. The page labels them "Sample data" while the site is a draft.
- * Text in [square brackets] is waiting on the company and is never filled with a sample: certificates, approvals,
- * inspections. `npm run check:content` lists both and fails until none are left.
+ * sample("...") marks one value that was made up, `sample: true` a whole block. Certificates carry numbers that start with
+ * SAMPLE, so nobody can take them for real ones. `npm run check:content` lists them all and fails until none are left.
  * Everything else describes what a thing is, not what this company has achieved.
  */
 
+import { sample } from "@/lib/sample";
 import { draftOnly, made } from "./photo";
 
 export const hero = {
   lines: ["Medicine begins", "with its materials."],
-  text: "Active ingredients, excipients, intermediates and solvents for the companies that make medicines.",
+  text: "Active ingredients, excipients, intermediates and solvents. Made in our own plant or sourced from qualified makers.",
   opening: "White powder shaped like a snowy mountain range against a navy background",
   scenes: [
     { title: "These are not mountains.", still: "dish", alt: "The same powder seen from further back: a small heap in a steel dish" },
@@ -24,14 +24,24 @@ export const hero = {
       alt: "Paracetamol molecules packed in the repeating zigzag of their crystal",
     },
   ],
-  end: "Made from the molecule up.",
+  end: "Checked down to the molecule.",
 };
 
 export const introduction = {
-  title: "We make the ingredients behind the medicine.",
-  body: "Our customers need the same material, batch after batch, with the paperwork to prove it. That is the whole of our work.",
-  sample: true,
+  title: "We supply the materials behind the medicine.",
+  body: "Medicine makers need the same material, batch after batch, with the paperwork to prove it. Making it, finding it and delivering it is the whole of our work.",
   image: made("introduction/home-introduction-material", "Gloved hand levelling white powder in a steel tray with a straight edge"),
+};
+
+/** The two ways a material reaches a customer. Drawn as the two colours of the logo running into one. */
+export const routes = {
+  title: "Some we make. Some we source. All of it is checked.",
+  stops: [
+    { name: "Made by us", text: "Our own plant takes a material from reaction to packed drum.", href: "/manufacturing", link: "How a batch is made" },
+    { name: "Sourced for you", text: "Other materials come from makers whose site, process and papers we have checked.", href: "/sourcing", link: "How we choose a maker" },
+    { name: "One release check", text: "Identity, results, labels and seals are checked before anything leaves for you, in India or abroad.", href: "/supply", link: "How it reaches you" },
+  ],
+  note: sample("About a third of our range is made in our own plant. The rest comes from approved makers."),
 };
 
 /** Paracetamol, drawn from its published crystal structure. Shown as an example of an active ingredient. */
@@ -49,7 +59,7 @@ export const molecule = {
 
 export const manufacturing = {
   title: "From raw material to release",
-  note: "[Equipment, capacity and process details to confirm]",
+  note: sample("Twelve reactors, 40,000 litres in all, and about 300 tonnes a year."),
   steps: [
     {
       name: "Raw material",
@@ -80,13 +90,12 @@ export const site = {
   night: draftOnly("glance/home-facility-night", "The same factory building at night with its windows lit"),
 };
 
-/** Replace each value with a verified number, then delete its `sample` flag. */
-export const figures: { label: string; value: number; sample?: boolean }[] = [
-  { label: "Years in business", value: 18, sample: true },
-  { label: "Manufacturing sites", value: 2, sample: true },
+export const figures: { label: string; value: number }[] = [
+  { label: "Years in business", value: sample(28) },
   { label: "Product categories", value: 5 },
-  { label: "Markets supplied", value: 24, sample: true },
-  { label: "Tonnes made each year", value: 1200, sample: true },
+  { label: "Manufacturing sites", value: sample(1) },
+  { label: "Approved makers", value: sample(60) },
+  { label: "Countries supplied", value: sample(22) },
 ];
 
 export const quality = {
@@ -98,7 +107,7 @@ export const quality = {
     { name: "Quality control", text: "The checks on the work: sampling and testing of incoming materials, in-process samples and finished batches." },
     { name: "Testing", text: "Identity, assay, impurities, moisture, particle size and residual solvents, as each specification requires." },
     { name: "Documentation and traceability", text: "A record that links a finished batch back to its materials, equipment and people." },
-    { name: "Regulatory standards", text: "[Certificates, licences and inspection history to confirm]" },
+    { name: "Regulatory standards", text: sample("Drug licence SAMPLE-1001, GMP certificate SAMPLE-1002 and ISO 9001 certificate SAMPLE-1003.") },
   ],
   documents: [
     { name: "Certificate of analysis", text: "Test results for one batch" },
@@ -108,7 +117,7 @@ export const quality = {
     { name: "Stability data", text: "Evidence behind the retest date or shelf life" },
     { name: "Regulatory filing status", text: "Drug master file or CEP, where one exists" },
   ],
-  documentsNote: "Documents vary by product. [Available documents to confirm]",
+  documentsNote: "Documents vary by product. " + sample("We send the first three with every quotation, and the others on request."),
 };
 
 export const research = {
@@ -119,7 +128,7 @@ export const research = {
     { name: "Analytical development", text: "Building the methods that prove identity, purity and strength." },
     { name: "Technology transfer", text: "Moving a process from laboratory to plant without changing the result." },
   ],
-  note: "[R&D team, equipment and projects to confirm]",
+  note: sample("Eight chemists, a development laboratory and a pilot line up to 100 litres."),
   crystals: {
     open: made("innovation/home-innovation-crystals-open", "Fans of fine crystals, bright blue and white"),
     crossed: made("innovation/home-innovation-crystals-crossed", "The same crystals with most of the fans turned dark"),
@@ -130,26 +139,29 @@ export const research = {
 };
 
 export const sustainability = {
-  title: "How we make it matters as much as what we make.",
+  title: "How it is made matters as much as what it is.",
   topics: [
-    { name: "Water and waste", text: "Spent solvent is recovered and distilled for reuse.", sample: true },
-    { name: "Energy", text: "Heat from one process step warms the next.", sample: true },
-    { name: "Community", text: "Skills, health and schooling for the people who live near our sites.", sample: true },
+    { name: "Water and waste", text: "What a process uses, what can be recovered, and what has to be treated." },
+    { name: "Energy", text: "Heat, steam and cooling, measured for each tonne of product." },
+    { name: "Supply chain", text: "The makers we buy from answer the same questions we ask ourselves." },
+    { name: "Community", text: "Skills, health and schooling for the people who live near our sites." },
   ],
+  note: sample("Target for 2028: 15 percent less water and 10 percent less energy per tonne than in 2024."),
 };
 
 /** x and y are the region's centre on public/images/world.svg, in percent. */
 export const global = {
-  title: "Where we supply",
-  text: "Choose a region to see the countries we supply.",
+  title: "Across India, and abroad",
+  text: "We supply plants in India and ship to other countries. Choose a region to find it on the map.",
   regions: [
-    { name: "South Asia", countries: "India, Nepal, Sri Lanka, Bangladesh", sample: true, x: 69.6, y: 42.1 },
-    { name: "South-East Asia", countries: "Vietnam, Thailand, Indonesia, Philippines", sample: true, x: 79.4, y: 49.6 },
-    { name: "Middle East", countries: "United Arab Emirates, Saudi Arabia, Jordan, Oman", sample: true, x: 60.4, y: 39.1 },
-    { name: "Africa", countries: "Kenya, Nigeria, Egypt, Ghana", sample: true, x: 52.7, y: 56.4 },
-    { name: "Europe", countries: "Germany, Spain, Italy, Poland", sample: true, x: 50.7, y: 21.2 },
-    { name: "Americas", countries: "Brazil, Mexico, Colombia, Peru", sample: true, x: 21.4, y: 49.6 },
+    { name: "India and South Asia", x: 69.6, y: 42.1 },
+    { name: "South-East Asia", x: 79.4, y: 49.6 },
+    { name: "Middle East", x: 60.4, y: 39.1 },
+    { name: "Africa", x: 52.7, y: 56.4 },
+    { name: "Europe", x: 50.7, y: 21.2 },
+    { name: "Americas", x: 21.4, y: 49.6 },
   ],
+  note: sample("22 countries, with regular shipments from the ports of Mundra and Nhava Sheva."),
 };
 
 export const finalCta = {
@@ -157,6 +169,7 @@ export const finalCta = {
   routes: [
     { name: "Request a quote", text: "Send a product, grade, quantity and destination.", href: "/contact" },
     { name: "Request documents", text: "Ask for the papers your approval process needs.", href: "/quality#documents" },
-    { name: "Discuss a partnership", text: "Talk about supply agreements or custom work.", href: "/contact?about=partnership" },
+    { name: "Discuss a supply agreement", text: "Talk about yearly volumes or custom work.", href: "/contact?about=partnership" },
+    { name: "Offer us your material", text: "For makers who want to supply through us.", href: "/sourcing#makers" },
   ],
 };

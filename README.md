@@ -1,6 +1,6 @@
 # Shakti Pharma & Chemicals website
 
-Corporate website for a pharmaceutical raw-material manufacturer. All pages are built, but only the homepage is open to visitors. The others show "coming soon". Company facts and some photos are still stand-ins.
+Corporate website for a company that trades, sources, supplies and manufactures pharmaceutical raw materials and chemicals. All pages are built and closed for now: visitors see the [launch page](docs/launch.md), because Shakti Healthcare is delivered first. Names, numbers, addresses, certificates and some photos are **samples** for the review: [this list](docs/client-details.md) asks the client for the real ones.
 
 ## Run it
 
@@ -74,6 +74,7 @@ Pushing to `staging` updates the staging website by itself. Releasing and going 
 
 ## Documentation
 
+- [Client list](docs/client-details.md): every detail to replace, with a [Word copy](docs/client-details.docx) to send
 - [Prompts for the remaining 27 pictures](docs/remaining-image-prompts.md). **Start here to make the images**
 - [Homepage image prompts](docs/homepage-image-prompts.md), already made except image 9
 - [Asset generation guide](docs/asset-generation-guide.md), everything including the hero clips
@@ -95,7 +96,8 @@ Pushing to `staging` updates the staging website by itself. Releasing and going 
 - [Development plan](docs/development-plan.md)
 - [Page visibility](docs/page-visibility-management.md), open and close pages
 - [Environments](docs/environment-configuration.md), settings on your computer and on Vercel
-- [Deployment](docs/deployment.md)
+- [Deployment](docs/deployment.md): Vercel, branches, domains
+- [Launch](docs/launch.md): date, countdown, ribbon, rehearsal, emergency switch
 - [Release workflow](docs/release-workflow.md)
 - [Client review on staging](docs/staging-client-review.md)
 - [Work log](docs/done.md)

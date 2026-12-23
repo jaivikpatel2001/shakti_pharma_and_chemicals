@@ -1,0 +1,202 @@
+/* Night until the opening, then day. Layers from the back: sky, headline, mountains, night, words, ribbon. */
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(#021426, #04294a 62%, #0b4365);
+  color: #fff;
+}
+.dawn,
+.night,
+.range,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dawn {
+  z-index: -4;
+  opacity: 0;
+  background: linear-gradient(#0a3557, #14607c 26%, #4b9aa8 46%, #a9cfcb 58%, #f4dfb6 70%, #f8d49a);
+  transition: opacity 3.4s ease-out;
+}
+.range {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+/* A low, wide window crops the picture to its peaks. Lowered, they leave the headline free. */
+@media (min-aspect-ratio: 19/10) {
+  .range {
+    top: 26%;
+  }
+}
+.night {
+  z-index: -1;
+  background: linear-gradient(rgb(2 20 38 / 0.15) 30%, rgb(2 20 38 / 0.72));
+  transition: opacity 2.6s ease-out;
+}
+.scene[data-stage="live"] .dawn {
+  opacity: 1;
+}
+.scene[data-stage="live"] .night {
+  opacity: 0;
+}
+
+.top {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: calc(env(safe-area-inset-top) + 1.25rem);
+}
+.sound {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.sound:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.words {
+  grid-area: 2 / 1;
+  padding-block: clamp(1.5rem, 6svh, 4rem) 2rem;
+}
+.foot {
+  grid-area: 3 / 1;
+  padding-bottom: calc(env(safe-area-inset-bottom) + clamp(1.25rem, 5svh, 3.5rem));
+}
+/* A phone on its side: the date and the countdown come first. */
+@media (max-height: 30rem) {
+  .words p {
+    display: none;
+  }
+}
+.clock {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: clamp(0.5rem, 2svh, 1.5rem);
+}
+.number {
+  display: block;
+  overflow: hidden;
+  font-size: clamp(3.25rem, min(15vw, 27svh), 13.5rem);
+  font-weight: 640;
+  font-stretch: 112%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+.number > span {
+  display: block;
+  animation: roll 420ms var(--ease);
+}
+.unit {
+  display: block;
+  margin-top: 0.375rem;
+  font-size: clamp(0.9375rem, 0.8rem + 0.6vw, 1.375rem);
+}
+@keyframes roll {
+  from {
+    transform: translateY(38%);
+    opacity: 0;
+  }
+}
+
+.moment {
+  grid-area: 2 / 1;
+  padding-top: clamp(0.5rem, 4svh, 3rem);
+  text-align: center;
+  animation: appear 900ms 200ms var(--ease) backwards;
+}
+.canvas {
+  z-index: 1;
+  pointer-events: none;
+}
+.cut {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom) + 9svh);
+  left: 50%;
+  z-index: 2;
+  translate: -50%;
+  animation: appear 600ms var(--ease);
+}
+
+/* The headline rises like the sun, from behind the range. */
+.live {
+  position: absolute;
+  inset: clamp(5.5rem, 13svh, 9rem) 0 auto;
+  z-index: -3;
+  padding-inline: max(var(--gutter), calc(50% - 45rem));
+  font-size: clamp(3.5rem, min(13vw, 30svh), 15rem);
+  font-weight: 660;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  animation: sunrise 2.6s 250ms cubic-bezier(0.16, 0.8, 0.24, 1) backwards;
+}
+@keyframes sunrise {
+  from {
+    transform: translateY(78svh);
+  }
+}
+.enter {
+  grid-area: 3 / 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-bottom: calc(env(safe-area-inset-bottom) + clamp(1.75rem, 7svh, 4.5rem));
+  color: var(--ink);
+  animation: appear 900ms 1.9s var(--ease) backwards;
+}
+.enter p {
+  max-width: 17ch;
+}
+.enter a {
+  min-height: 3.75rem;
+  padding-inline: 2rem;
+  font-size: 1.1875rem;
+}
+@keyframes appear {
+  from {
+    transform: translateY(1.25rem);
+    opacity: 0;
+  }
+}
+
+/* Into the website: the page turns the white of its preloader. */
+.scene::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #faf9f6;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease-in;
+  content: "";
+}
+.scene[data-leaving]::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

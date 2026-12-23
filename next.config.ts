@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  // The 404 page: src/app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   images: {
     // Stand-in photographs only. Remove this entry when the company's own photos replace them.
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" }],

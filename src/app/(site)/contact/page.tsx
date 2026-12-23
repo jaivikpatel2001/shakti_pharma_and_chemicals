@@ -23,7 +23,7 @@ export default function Contact() {
         </a>
       ),
     },
-    { name: "Address", value: site.address || "[Address to confirm]" },
+    { name: "Address", value: site.address },
     { name: "Office hours", value: contact.hours },
   ];
 
@@ -45,7 +45,6 @@ export default function Contact() {
               </div>
             ))}
           </dl>
-          {site.draft && <p className="mt-8 text-[0.9375rem] text-muted">The email address and telephone number are samples.</p>}
         </div>
       </section>
     </>

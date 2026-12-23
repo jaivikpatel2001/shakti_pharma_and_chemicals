@@ -35,14 +35,16 @@ No page is published without real content. A new category needs at least three r
 
 | Page | Before | Now |
 | --- | --- | --- |
-| Home | Pharmaceutical raw materials | Pharmaceutical raw material manufacturer in India |
+| Home | Pharmaceutical raw materials | Pharma raw material supplier and manufacturer in India |
+| Sourcing | None | Pharmaceutical raw material sourcing |
+| Supply | None | Bulk supply, storage and export documents |
 | APIs | Active ingredients | Active pharmaceutical ingredients (APIs) supplier |
 | Intermediates | Intermediates | Pharmaceutical intermediates supplier |
 | Product | Paracetamol, CAS 103-90-2 | Paracetamol API supplier, CAS 103-90-2 |
 | Quality | Quality | Supplier qualification documents and quality system |
 
 - **"Supplier" on categories and products for now.** The company has not confirmed which materials it makes itself. "Supplier" is true either way. Once confirmed, change `title` in [catalogue.ts](../src/content/catalogue.ts). "Manufacturer" gets more searches.
-- The homepage says "manufacturer", as your brief does.
+- The homepage says "supplier and manufacturer", because the company does both.
 - Words that need evidence, such as GMP, ISO, USFDA, DMF available, IP, BP and USP on our own products, stay out until the evidence is on file.
 - At most about 60 characters before the company name. Descriptions about 150.
 - The large headings stay creative. The line beside them names the subject.

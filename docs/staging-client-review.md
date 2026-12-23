@@ -2,7 +2,7 @@
 
 Staging is the place where the client looks at the website before the public does.
 
-**Address:** https://shaktipharma.vercel.app
+**Address:** https://staging.shakti-pharma.com
 
 It always shows the newest version of the `staging` branch.
 
@@ -16,10 +16,12 @@ A password for staging needs the paid plan and an extra fee.
 
 ## What the client sees now
 
+**Only the launch page.** Shakti Healthcare is delivered first, so all switches here are `false`. When it is Pharma's turn, set `home: true` in `src/config/page-visibility.ts` and push. The client then sees:
+
 - The homepage, complete.
 - A "coming soon" page behind every other link.
-- "Sample data" and "Stand-in" notes, because company facts are still missing.
-- Email and phone are samples. The email address and number reach nobody.
+- Sample names, numbers, addresses and certificates, so the site can be judged as a whole. The footer says so. The email address and number reach nobody.
+- "Stand-in photo" tags on temporary pictures.
 
 ## What to ask the client
 
@@ -27,6 +29,8 @@ A password for staging needs the paid plan and an extra fee.
 2. Which products do you really supply, and which do you make yourself?
 3. What are the real email, phone, WhatsApp number and address?
 4. Which page should open next, and who sends its facts and photos?
+
+Send [the client list](client-details.docx) with it. It asks for every detail that is still a sample.
 
 Ask for one list of comments per round. It is quicker for both sides.
 

@@ -1,3 +1,4 @@
+import { sample } from "@/lib/sample";
 import { made, standIn } from "./photo";
 
 export const quality = {
@@ -42,14 +43,14 @@ export const trace = {
     { name: "The results", text: "Each test with its raw data, method, instrument and analyst." },
     { name: "The batch record", text: "Every quantity, time and temperature, signed as the work was done." },
     { name: "The equipment", text: "What was used, and the cleaning record from before." },
-    { name: "The raw materials", text: "Each lot, its supplier and its own test results." },
+    { name: "The raw materials", text: "Each lot, its supplier and its own test results. For a material we source, the original maker and its batch number." },
   ],
   image: standIn("1569235186275-626cb53b83ce", "Open drawer of a card index filled with records"),
 };
 
-/** Never add a sample certificate. Each entry needs its number, scope, issuer and expiry date. */
+/** The numbers start with SAMPLE so nobody takes them for real ones. Each real entry needs its number, scope, issuer and expiry date. */
 export const certificates = {
   title: "Certificates and regulatory",
   text: "A certificate belongs here only with its number, scope, issuer and expiry date, so you can check it with the body that issued it.",
-  note: "[Certificates, licences, inspection history and filings to confirm]",
+  note: sample("Drug licence SAMPLE-1001, valid to 31 December 2028. GMP certificate SAMPLE-1002, valid to 30 June 2028. ISO 9001 certificate SAMPLE-1003, valid to 31 March 2028. These numbers are samples, not certificates."),
 };

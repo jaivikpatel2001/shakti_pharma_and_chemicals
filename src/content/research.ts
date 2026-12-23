@@ -1,3 +1,4 @@
+import { sample } from "@/lib/sample";
 import { standIn } from "./photo";
 
 export const research = {
@@ -35,5 +36,5 @@ export const project = {
     { name: "Pilot", text: "A larger batch shows what changes with scale." },
     { name: "Transfer", text: "The process moves to the plant with its limits, methods and records." },
   ],
-  note: "[R&D team, equipment and past projects to confirm]",
+  note: sample("Eight chemists, a development laboratory and a pilot line up to 100 litres. A usual project takes six to nine months."),
 };

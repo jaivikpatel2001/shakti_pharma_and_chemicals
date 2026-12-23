@@ -5,7 +5,7 @@ your computer  ->  staging  ->  main
 all pages          client       visitors
 ```
 
-**Today only `staging` is deployed.** The live website comes later.
+**Today only `staging` is deployed.** The live website comes later, and first shows only the [launch page](launch.md).
 
 ## 1. Change
 
@@ -40,7 +40,7 @@ The first time, also do the steps in [Publish the live website](deployment.md#pu
 1. Open a pull request on GitHub from `staging` to `main`.
 2. Check the list of changes.
 3. Merge it. Vercel updates the live website.
-4. Run `npm run check:seo -- https://the-live-address`.
+4. Run `npm run check:seo -- https://shakti-pharma.com`. Before the opening it checks that nothing but the launch page can be reached. After the opening it checks every page.
 
 Never push to `main` directly.
 

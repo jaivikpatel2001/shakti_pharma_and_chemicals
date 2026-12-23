@@ -1,8 +1,9 @@
+import { sample } from "@/lib/sample";
 import { standIn } from "./photo";
 
 export const manufacturing = {
   title: "How a batch is made.",
-  lead: "Five stages turn raw materials into a finished powder. Each one is measured before the next begins.",
+  lead: "For the materials we make ourselves, five stages turn raw materials into a finished powder. Each one is measured before the next begins.",
   image: standIn("1513828418004-7aa1c7e5c824", "Rows of tall stainless steel vessels on either side of a plant room"),
 };
 
@@ -51,13 +52,13 @@ export const changeover = {
     "Old labels, papers and materials leave the room.",
     "A second person checks the line and signs.",
   ],
-  note: "[Cleaning and changeover practice to confirm]",
+  note: sample("A full change of product takes two days, and the cleaning record stays with the next batch."),
 };
 
 export const equipment = {
   title: "Equipment and capacity",
   text: "Reactors, centrifuges, dryers, mills, sieves and packing lines. Ask for the current list with sizes and materials of construction.",
-  note: "[Equipment list and annual capacity to confirm]",
+  note: sample("Twelve reactors from 500 to 6,000 litres, three centrifuges, four dryers and two milling lines. About 300 tonnes a year."),
 };
 
 export const facilities = {
@@ -76,7 +77,7 @@ export const flow = {
     { name: "Clean area", text: "Milling, sizing and packing, where the powder is exposed." },
     { name: "Dispatch", text: "Released batches only." },
   ],
-  note: "[Site names, addresses, floor areas and room classes to confirm]",
+  note: sample("One site in Vadodara, 9,000 m² under roof. The clean area is ISO 14644-1 class 8."),
 };
 
 export const spaces = [

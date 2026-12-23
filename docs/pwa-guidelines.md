@@ -1,6 +1,6 @@
 # App install and offline guidelines
 
-**Status: built and tested on 22 December 2026.** Code: [sw.js](../public/sw.js), [manifest.ts](../src/app/manifest.ts), [offline page](../src/app/offline/page.tsx).
+**Status: built and tested on 22 December 2026.** Code: [sw.js](../public/sw.js), [manifest.ts](../src/app/manifest.ts), [offline page](<../src/app/(site)/offline/page.tsx>).
 
 A PWA is a website that can be added to the home screen and still opens without a connection.
 

@@ -5,6 +5,8 @@ import { articles } from "@/content/insights";
 export const paths = [
   "/",
   "/about",
+  "/sourcing",
+  "/supply",
   "/manufacturing",
   "/manufacturing/facilities",
   "/products",

@@ -1,7 +1,7 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { global } from "@/content/home";
 
 const ZOOM = 2.3;
@@ -30,11 +30,15 @@ export function GlobalPresence() {
                 className="group w-full py-2.5 text-left"
               >
                 <span className="subhead block transition-colors group-hover:text-action group-aria-pressed:text-action">{item.name}</span>
-                <span className="block text-muted">{item.countries}</span>
               </button>
             </li>
           ))}
-          {global.regions.some((item) => item.sample) && <li><SampleNote className="mt-3 text-muted" /></li>}
+          <li className="mt-5 sm:col-span-full">
+            <Link href="/supply" className="link inline-block py-2 font-semibold">
+              How we store, pack and ship
+            </Link>
+            <p className="mt-2 text-muted">{global.note}</p>
+          </li>
         </ul>
       </div>
     </section>

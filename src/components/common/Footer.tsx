@@ -50,20 +50,16 @@ export function Footer() {
         <div className="lg:col-span-3">
           <h2 className="font-semibold">Contact</h2>
           <address className="mt-3 space-y-3 not-italic text-deep-muted">
-            <p>{site.address || "[Address to confirm]"}</p>
-            <p>{site.phone ? <a href={`tel:${site.phone}`} className={linkClass}>{site.phone}</a> : "[Telephone to confirm]"}</p>
-            <p>{site.email ? <a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a> : "[Email to confirm]"}</p>
+            <p>{site.address}</p>
+            <p><a href={`tel:${site.phone.replace(/\s/g, "")}`} className={linkClass}>{site.phone}</a></p>
+            <p><a href={`mailto:${site.email}`} className={linkClass}>{site.email}</a></p>
           </address>
           <ul className="mt-5 flex gap-5 text-deep-muted">
             {site.social.map((s) => (
               <li key={s.label}>
-                {s.href ? (
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     {s.label}
                   </a>
-                ) : (
-                  `[${s.label}]`
-                )}
               </li>
             ))}
           </ul>
@@ -87,8 +83,8 @@ export function Footer() {
         <AddToHome className="pb-6 text-deep-muted" />
         {site.draft && (
           <p className="pb-8 text-[0.9375rem] text-deep-muted">
-            Review draft. Facts marked &ldquo;Sample data&rdquo;, the contact details and text in [brackets] are waiting for the company. The film and
-            pictures were made for this draft and do not show company facilities or staff.
+            Review draft. Names, numbers, addresses, certificates and the list of products are samples. The film and pictures were made for this
+            draft and do not show the company&rsquo;s facilities or staff.
           </p>
         )}
       </div>

@@ -1,3 +1,4 @@
+import { sample } from "@/lib/sample";
 import { environment } from "@/config/environment";
 
 export type Legal = { title: string; lead: string; note: string; sections: { title: string; body: string[] }[] };
@@ -6,7 +7,7 @@ export type Legal = { title: string; lead: string; note: string; sections: { tit
 export const privacy: Legal = {
   title: "Privacy policy",
   lead: "What this website knows about you, which is very little.",
-  note: "[Draft for legal review. Legal entity, data contact, applicable law and date to confirm]",
+  note: sample("Shakti Pharma & Chemicals Private Limited. In force from 1 January 2027."),
   sections: [
     { title: "What this website collects", body: environment.analytics
         ? [
@@ -19,25 +20,25 @@ export const privacy: Legal = {
       title: "When you contact us",
       body: [
         "The forms on this website prepare an email in your own email program. Nothing is sent until you send it, and the website keeps no copy.",
-        "Once you write to us, we use your details to answer you and to supply what you ask for. [How long enquiries are kept, and who can see them, to confirm]",
+        "Once you write to us, we use your details to answer you and to supply what you ask for. " + sample("We keep enquiries for three years. Only the people who answer them can see them."),
       ],
     },
     { title: "WhatsApp and other links", body: ["The WhatsApp button opens WhatsApp, which has its own privacy policy. The same applies to any other website we link to."] },
-    { title: "Hosting", body: ["The company that hosts this website may record technical details such as your IP address, to keep the service secure. [Hosting provider and storage period to confirm]"] },
-    { title: "Your choices", body: ["You can ask what we hold about you, ask us to correct it or ask us to delete it. [Contact for privacy requests to confirm]"] },
+    { title: "Hosting", body: ["The company that hosts this website may record technical details such as your IP address, to keep the service secure. " + sample("The website is hosted by Vercel, which keeps these records for up to 30 days.")] },
+    { title: "Your choices", body: ["You can ask what we hold about you, ask us to correct it or ask us to delete it. " + sample("Write to the address on the contact page.")] },
   ],
 };
 
 export const terms: Legal = {
   title: "Terms and conditions",
   lead: "The rules for using this website. Orders have their own terms.",
-  note: "[Draft for legal review. Legal entity, applicable law and date to confirm]",
+  note: sample("Shakti Pharma & Chemicals Private Limited. In force from 1 January 2027."),
   sections: [
     { title: "Information, not an offer", body: ["Product pages describe materials in general terms. They are not an offer to sell. A quotation, specification or contract that we send you takes priority over anything written here."] },
     { title: "Not medical advice", body: ["We supply materials to manufacturers. Nothing on this website is advice about treatment, dosage or the use of a medicine."] },
     { title: "Your own checks", body: ["The buyer decides whether a material is suitable for a product and a market. Rules, patents and permitted uses differ between countries."] },
     { title: "Text, images and logo", body: ["Please ask before you reuse the content of this website. The company name and logo may not be used to suggest a partnership that does not exist."] },
     { title: "Links", body: ["Links to other websites are there to help you. We do not control what those websites say."] },
-    { title: "Liability and law", body: ["[Limits of liability, applicable law and courts to confirm]"] },
+    { title: "Liability and law", body: [sample("We prepare this website with care, but we are not liable for decisions based on it alone. Indian law applies, and the courts of Vadodara decide.")] },
   ],
 };

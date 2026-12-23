@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Photo } from "@/components/ui/Photo";
-import { SampleNote } from "@/components/ui/SampleNote";
 import { introduction } from "@/content/home";
 
 /** Loose powder has no natural edge, so the picture runs off the right side of the screen. */
@@ -16,7 +15,6 @@ export function Introduction() {
               About the company
             </Link>
           </p>
-          {introduction.sample && <SampleNote />}
         </div>
       </div>
       <Photo

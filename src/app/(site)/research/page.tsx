@@ -17,7 +17,7 @@ export default function Research() {
       <Scale />
       <Work />
       <Project />
-      <NextStep href="/products" label="See what we make" text="Five categories, searchable by name or CAS number." />
+      <NextStep href="/products" label="See what we supply" text="Five categories, searchable by name or CAS number." />
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { sample } from "@/lib/sample";
 import type { pageVisibility } from "@/config/page-visibility";
 import { made, standIn, type Photo } from "./photo";
 
@@ -308,10 +309,10 @@ export const categories: Category[] = [
 ];
 
 export const range = {
-  title: "What we make",
-  lead: "Raw materials for pharmaceutical manufacturers, in five categories.",
+  title: "What we supply",
+  lead: "Raw materials for pharmaceutical manufacturers, in five categories. We make some and source the others.",
   /** One line for every product page. */
-  supply: "[Grades, pack sizes, lead times and minimum quantities to confirm]",
+  supply: sample("Grades to IP, BP, Ph. Eur. or USP. Packs of 1, 5 and 25 kg, larger on request. Usual lead time two to six weeks. The certificate always names the maker, whether that is us or an approved source."),
 };
 
 const all = categories.flatMap((category) => category.products.map((product) => ({ ...product, category })));

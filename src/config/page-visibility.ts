@@ -11,7 +11,7 @@
  * This decides what visitors see. It is not a lock: never use it to keep something secret.
  */
 export const pageVisibility = {
-  home: true,
+  home: false, // false closes the whole website: every address then shows the launch page
 
   about: false,
   careers: false,
@@ -19,6 +19,9 @@ export const pageVisibility = {
 
   manufacturing: false,
   infrastructure: false, // the facilities page, inside manufacturing
+
+  sourcing: false, // how makers are chosen, and how to offer us a material
+  supply: false, // orders, storage, papers and transport
 
   products: false,
   productCategories: {

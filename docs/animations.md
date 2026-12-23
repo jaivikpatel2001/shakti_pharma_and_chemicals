@@ -32,7 +32,7 @@ Both are shown as free on LottieFiles, under the [Lottie Simple License](https:/
 | --- | --- |
 | How long the molecule needs | `ASSEMBLED` in `src/components/animations/Preloader.tsx` |
 | The 3 second limit, fade and zoom | `.preloader` in `src/app/globals.css` |
-| Who sees it | `data-loading` in the `firstPaint` script in `src/app/layout.tsx` |
+| Who sees it | `data-loading` in the `firstPaint` script in `src/app/(site)/layout.tsx` |
 
 ## Adding a loop to a section
 

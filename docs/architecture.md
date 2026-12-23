@@ -21,20 +21,23 @@ This Next.js version differs from older ones. Read the matching guide in `node_m
 
 ```
 src/
-  proxy.ts        Answers 404 for unknown products and articles before the page starts
-  app/            Routes, layout, global CSS, icons, manifest, robots, sitemap, 404, offline
+  proxy.ts        Decides for every request: launch page, website or 404
+  app/            Global CSS, icons, manifest, robots, sitemap
+    (site)/       The whole website: layout, pages, 404, offline
+    launch/       The launch page, with a layout of its own, so nothing of the website is behind it
   components/
     common/       Header, Footer, MobileNav, MenuSheet, Logo, PageHero, NextStep, Sky, ThemeToggle, WelcomeVoice, WhatsAppButton, ScrollToTop, Analytics
-    ui/           Photo, SampleNote, Crumbs, Formula, QuickSearch
+    ui/           Photo, Crumbs, Formula, QuickSearch
     interactions/ Cursor, ClickEffects, and Interactions, which loads both
     feedback/     LostAtom, the 404 molecule
     pwa/          Worker, AddToHome, OfflineStatus
     animations/   SmoothScroll, CountUp, Preloader, Loop
+    launch/       The opening: countdown, ribbon, scissors, confetti, sound
     media/        Frame player and the hero's ruler
     three/        The molecule scenes
   sections/       Page sections. home/ has one file per section
   content/        Page copy and photos, one file per page
-  config/         page-visibility (which pages are open), environment (checked settings), company details, navigation
+  config/         page-visibility (which pages are open), environment (checked settings), launch (when the website opens), company details, navigation
   lib/            GSAP setup, page metadata, structured data (schema), open or closed pages (pages), list of pages (paths), product search, theme, analytics events (track), atom drawing (atoms), useScrolledPast, usePrefill
 tests/            Rules for closed pages and settings. Run with npm test, no test package needed
 scripts/          Checks: check-content (launch gate), check-scale (ruler), check-seo (every page of a running site)
@@ -62,6 +65,7 @@ asset-source/     Not published: film renderer, layout pictures, full-size origi
 - **Products and articles are data.** Their routes come from `catalogue.ts` and `insights.ts` through `generateStaticParams`.
 - **Sustainability and CSR share a page.** The menu links to `/sustainability` and `/sustainability#csr`.
 - **Each closed page refuses by itself.** Every page file starts with one line that returns "coming soon" while its switch is off. This happens during the build, so the text of a closed page is never in the published page. A check in `proxy.ts` alone would still have built and stored it.
+- **The opening is decided on the server.** `proxy.ts` compares its own clock with the launch time on every request, so nobody can open the website early by changing the clock of a computer. Details: [launch.md](launch.md).
 - **Closed is the safe side.** Only `npm run dev` opens every page. A build without its settings stops, instead of guessing.
 - **The menus come from the server.** The header and menu sheet receive their links as a prop, and the homepage gets a short summary of each category. The product catalogue reaches the browser only with the product search.
 - **One list of pages.** `lib/paths.ts` feeds the sitemap and `proxy.ts`. A page that has started to stream has already answered 200, so unknown products are caught before that.

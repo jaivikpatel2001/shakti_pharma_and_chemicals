@@ -101,13 +101,15 @@ Each page has one main keyword, and no two pages share one. "Proof" means the wo
 
 | Page | Main keyword | Secondary keywords | Intent | Supporting topics | Link to | Priority |
 | --- | --- | --- | --- | --- | --- | --- |
-| `/` | pharmaceutical raw material manufacturer in India | pharmaceutical raw material supplier, pharma raw materials | Buying | The five categories, documents, how to enquire | All categories, `/quality`, `/contact` | High |
+| `/` | pharmaceutical raw material supplier in India | pharmaceutical raw material manufacturer in India, pharma raw materials | Buying | The five categories, documents, how to enquire | All categories, `/quality`, `/contact` | High |
 | `/products` | pharmaceutical raw materials list | raw materials with CAS number, pharma chemicals list* | Comparing | Search by name or CAS number | All categories and products | High |
 | `/products/apis` | API manufacturer in India | active pharmaceutical ingredients manufacturer, bulk drug manufacturer | Buying | Particle size, impurities, filings | API products, `/insights/drug-master-files` | High |
 | `/products/excipients` | pharmaceutical excipients manufacturer in India | excipient supplier, tablet binder, filler, lubricant | Buying | Function, grade, origin | Excipient products, `/insights/excipient-grade` | High |
 | `/products/intermediates` | pharmaceutical intermediates manufacturer in India | API intermediates supplier, key starting materials | Buying | Which API each one becomes | Intermediate products and the matching API | High |
 | `/products/solvents` | pharmaceutical grade solvents supplier (Proof) | pharma solvents, IP grade solvents | Buying | Water content, residue, packing | Solvent products, `/quality` | Medium |
 | `/products/enzymes` | pharmaceutical enzymes manufacturer in India | papain, bromelain and serratiopeptidase supplier | Buying | Activity units, source, storage | Enzyme products | Medium |
+| `/sourcing` | pharmaceutical raw material sourcing* | API sourcing, second source for raw materials | Comparing | How a maker is approved, papers from the original maker | `/supply`, `/quality`, `/products` | Medium |
+| `/supply` | bulk pharmaceutical raw material supply* | export documents for APIs, storage of pharma chemicals | Checking a supplier | Order steps, storage, papers | `/sourcing`, `/quality` | Medium |
 | `/quality` | pharmaceutical supplier qualification documents* | COA, MSDS and DMF request, supplier approval documents | Checking a supplier | Which documents exist and how to ask | `/insights/certificate-of-analysis`, `/contact` | High |
 | `/manufacturing` | API manufacturing process | reaction, crystallisation, drying, milling | Learning | The five stages of a batch | `/manufacturing/facilities`, `/products/apis` | Medium |
 | `/manufacturing/facilities` | API manufacturing facility in India (Proof) | reactors, powder processing, warehouse | Checking a supplier | Real equipment and photographs | `/manufacturing`, `/quality` | Medium |
