@@ -10,7 +10,7 @@
 
 Host: Vercel, project `shakti-pharma`. Code: GitHub, `jaivikpatel2001/shakti_pharma_and_chemicals`. Each Shakti website has its own project, settings and domain; neither can change the other.
 
-**State on 23 December 2026:** only `staging` is deployed, and it shows the launch page, because every page is closed. Nothing has been published from `main`. The old address `shaktipharma.vercel.app` keeps working.
+**State on 23 December 2026:** only `staging` is deployed, and it shows the launch page, because every page is closed. Nothing has been published from `main`. All three domains are added on Vercel, but their records are not at GoDaddy yet. Until then staging is at https://shaktipharma.vercel.app, and `NEXT_PUBLIC_SITE_URL` for Preview has that address. That address keeps working afterwards.
 
 ## How it updates
 
@@ -40,7 +40,15 @@ On Vercel under **Settings**, **Domains**:
 | `shakti-pharma.com` | Production |
 | `www.shakti-pharma.com` | Redirects to `shakti-pharma.com` |
 
-Vercel then names the exact records. Add them at GoDaddy, under **DNS** of the domain. Copy what Vercel shows and not the values from another website: they can differ for each project. HTTPS follows by itself once the records are right.
+Vercel named these records on 23 December 2026. They go in at GoDaddy, under **DNS** of the domain. They belong to this project only: never copy them to another website. HTTPS follows by itself once a record is right.
+
+| When | Type | Name | Value |
+| --- | --- | --- | --- |
+| Now | `CNAME` | `staging` | `4da7a5e9d1442318.vercel-dns-017.com` |
+| When the live website is published | `A` | `@` | `216.198.79.1`, in place of every `A` record that is there now |
+| When the live website is published | `CNAME` | `www` | `4da7a5e9d1442318.vercel-dns-017.com`, in place of the present one |
+
+Do not change `@` and `www` earlier. Without a published live website, visitors would see an error page of Vercel.
 
 **The email of the company runs on this domain** (Microsoft 365). Never change or delete its `MX` and `TXT` records, or email stops. Only the `A` and `CNAME` records of the website change. Today the address shows a small GoDaddy page, which the new records replace.
 
@@ -49,8 +57,8 @@ Vercel then names the exact records. Add them at GoDaddy, under **DNS** of the d
 1. Do the launch checklist below, as far as it is ready. The launch page may already be online without it: it shows no samples.
 2. Add the Production settings from the table above.
 3. Change the **Ignored Build Step**, so that `main` is built.
-4. Connect `shakti-pharma.com` and `www.shakti-pharma.com`, and change their records at GoDaddy.
-5. Merge `staging` into `main`.
+4. Merge `staging` into `main` and wait until the deployment is ready.
+5. Change the `@` and `www` records at GoDaddy, as listed above.
 6. Run `npm run check:seo -- https://shakti-pharma.com`. It must say that the website is closed.
 
 The free plan of Vercel is for personal, non-commercial use. A company website needs the Pro plan before launch.
