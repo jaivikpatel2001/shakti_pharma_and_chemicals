@@ -9,7 +9,9 @@ export const opening = {
   upgrade: "Our website is being upgraded.",
   contact: "For any enquiry in the meantime, please call or message us.",
   call: "Call",
-  message: "Send a message",
+  message: "WhatsApp us",
+  /** Both companies use one number, so the chat starts with the name of this one. */
+  greeting: "Hello Shakti Pharma & Chemicals, ",
   /** Shown on staging when /launch?seconds=10 is opened and no date is set. */
   rehearsal: "A rehearsal of the opening.",
   units: ["days", "hours", "minutes", "seconds"],

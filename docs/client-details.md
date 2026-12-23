@@ -164,7 +164,7 @@ Please send photographs of your own site. The pictures there now are made by com
 | | We need | On the website now | Your answer |
 | --- | --- | --- | --- |
 | L1 (first) | Opening day and time of the website | Not set. The page says that the website is being upgraded | |
-| L2 (first) | WhatsApp number. Is +91 97696 13591 on WhatsApp? | None. The message button on the upgrade page writes an SMS | |
+| L2 (first) | WhatsApp number for the whole website | +91 97696 13591 on the upgrade page, none on the other pages | |
 | L3 (first) | Where enquiries should arrive | The form opens the visitor's own email program. Tell us if you want them sent straight to a mailbox | |
 | L4 | Google Analytics and Search Console, yes or no | Off | |
 | L5 | Who looks after the login and the yearly renewal of shakti-pharma.com | The address works since 23 December 2026 | |
