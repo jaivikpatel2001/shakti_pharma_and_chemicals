@@ -46,9 +46,9 @@ Vercel named these records on 23 December 2026. They go in at GoDaddy, under **D
 | --- | --- | --- |
 | `CNAME` | `staging` | `4da7a5e9d1442318.vercel-dns-017.com` |
 | `A` | `@` | `216.198.79.1`, and no other `A` record |
-| `CNAME` | `www` | `4da7a5e9d1442318.vercel-dns-017.com` |
+| `CNAME` | `www` | `shakti-pharma.com` |
 
-**The email of the company runs on this domain** (Microsoft 365). Never change or delete its `MX` and `TXT` records, or email stops. Only the `A` and `CNAME` records of the website change. Today the address shows a small GoDaddy page, which the new records replace.
+**The email of the company runs on this domain** (Microsoft 365). Never change or delete its `MX` and `TXT` records, or email stops. Only the `A` and `CNAME` records of the website change.
 
 ## Update the live website
 

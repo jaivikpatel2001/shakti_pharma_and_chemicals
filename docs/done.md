@@ -282,6 +282,6 @@ The client brief changed to a cinematic, scroll-driven homepage. This entry cove
 - [ ] Wave 2 images for the other pages
 - [ ] Checks on real phones, Safari, Firefox and a screen reader
 - [ ] Check that the ElevenLabs plan behind the welcome voice allows business use
-- [ ] The `@` and `www` records at GoDaddy, see [deployment.md](deployment.md), and the Pro plan on Vercel before launch
+- [ ] The Pro plan on Vercel before launch, see [deployment.md](deployment.md)
 - [ ] Decide whether the GitHub repository should be private
 - [ ] Open the other pages one by one as their facts and photos arrive
