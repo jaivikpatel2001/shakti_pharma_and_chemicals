@@ -10,7 +10,7 @@
 
 Host: Vercel, project `shakti-pharma`. Code: GitHub, `jaivikpatel2001/shakti_pharma_and_chemicals`. Each Shakti website has its own project, settings and domain; neither can change the other.
 
-**State on 23 December 2026:** only `staging` is deployed, and it shows the launch page, because every page is closed. Nothing has been published from `main`. https://staging.shakti-pharma.com works, with HTTPS. The old address https://shaktipharma.vercel.app keeps working, and `NEXT_PUBLIC_SITE_URL` for Preview still names it: change it to the new one on Vercel, which asks for a code by email. `shakti-pharma.com` and `www` are added on Vercel, but their records at GoDaddy still lead to the old page.
+**State on 23 December 2026:** Both branches are deployed. `main` shows only the launch page, without a countdown until a date is set. Staging shows the launch page too, because every page is closed. The old address https://shaktipharma.vercel.app keeps working, and `NEXT_PUBLIC_SITE_URL` for Preview still names it: change it to the staging address on Vercel, which asks for a code by email.
 
 ## How it updates
 
@@ -28,7 +28,7 @@ Every push to `staging` updates the staging address after two or three minutes. 
 
 What each one means: [environment-configuration.md](environment-configuration.md). A build whose setting and Vercel environment disagree stops by itself.
 
-**Only `staging` is built for now.** The rule is under **Settings**, **Build and Deployment**, **Ignored Build Step**: `[ "$VERCEL_GIT_COMMIT_REF" != "staging" ]`. To publish the live website, change it to `[ "$VERCEL_GIT_COMMIT_REF" != "staging" ] && [ "$VERCEL_GIT_COMMIT_REF" != "main" ]`.
+Vercel builds only `staging` and `main`, and no other branch. The rule is under **Settings**, **Build and Deployment**, **Ignored Build Step**: `[ "$VERCEL_GIT_COMMIT_REF" != "staging" ] && [ "$VERCEL_GIT_COMMIT_REF" != "main" ]`.
 
 ## Domains
 
@@ -42,24 +42,21 @@ On Vercel under **Settings**, **Domains**:
 
 Vercel named these records on 23 December 2026. They go in at GoDaddy, under **DNS** of the domain. They belong to this project only: never copy them to another website. HTTPS follows by itself once a record is right.
 
-| When | Type | Name | Value |
-| --- | --- | --- | --- |
-| Done | `CNAME` | `staging` | `4da7a5e9d1442318.vercel-dns-017.com` |
-| When the live website is published | `A` | `@` | `216.198.79.1`, in place of every `A` record that is there now |
-| When the live website is published | `CNAME` | `www` | `4da7a5e9d1442318.vercel-dns-017.com`, in place of the present one |
-
-Do not change `@` and `www` earlier. Without a published live website, visitors would see an error page of Vercel.
+| Type | Name | Value |
+| --- | --- | --- |
+| `CNAME` | `staging` | `4da7a5e9d1442318.vercel-dns-017.com` |
+| `A` | `@` | `216.198.79.1`, and no other `A` record |
+| `CNAME` | `www` | `4da7a5e9d1442318.vercel-dns-017.com` |
 
 **The email of the company runs on this domain** (Microsoft 365). Never change or delete its `MX` and `TXT` records, or email stops. Only the `A` and `CNAME` records of the website change. Today the address shows a small GoDaddy page, which the new records replace.
 
-## Publish the live website
+## Update the live website
 
-1. Do the launch checklist below, as far as it is ready. The launch page may already be online without it: it shows no samples.
-2. Add the Production settings from the table above.
-3. Change the **Ignored Build Step**, so that `main` is built.
-4. Merge `staging` into `main` and wait until the deployment is ready.
-5. Change the `@` and `www` records at GoDaddy, as listed above.
-6. Run `npm run check:seo -- https://shakti-pharma.com`. It must say that the website is closed.
+1. Check the change on staging.
+2. Merge `staging` into `main` and push it. Until the opening, visitors still see only the launch page.
+3. Run `npm run check:seo -- https://shakti-pharma.com`. Before the opening it must say that the website is closed.
+
+The website opens at the moment set in [launch.md](launch.md), and not before the launch checklist below is done.
 
 The free plan of Vercel is for personal, non-commercial use. A company website needs the Pro plan before launch.
 

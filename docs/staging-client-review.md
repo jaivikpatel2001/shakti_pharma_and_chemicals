@@ -44,4 +44,4 @@ Ask for one list of comments per round. It is quicker for both sides.
 
 Make a branch such as `preview/quality`, set that page to `true` there, and push it. Vercel gives it its own address, open to everyone who has it, and staging stays as it is.
 
-Vercel builds only `staging` at the moment. For this, first change the rule in [deployment.md](deployment.md#settings-on-vercel).
+Vercel builds only `staging` and `main`. For this, first change the rule in [deployment.md](deployment.md#settings-on-vercel).

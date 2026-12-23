@@ -5,7 +5,7 @@ your computer  ->  staging  ->  main
 all pages          client       visitors
 ```
 
-**Today only `staging` is deployed.** The live website comes later, and first shows only the [launch page](launch.md).
+**Both branches are deployed.** Until the opening, the live website shows only the [launch page](launch.md).
 
 ## 1. Change
 
