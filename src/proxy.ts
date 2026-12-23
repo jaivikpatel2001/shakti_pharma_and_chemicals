@@ -7,8 +7,8 @@ import { paths } from "@/lib/paths";
 export const config = { matcher: ["/((?!_next/|images/|audio/|icons/|animations/|data/).*)"] };
 
 const known = new Set([...paths, "/offline", "/launch"]);
-/** What a browser or a search engine may read before the opening, besides the launch page itself. The worker (sw.js) only so that browsers which have one can renew it. */
-const always = new Set(["/robots.txt", "/sw.js", "/manifest.webmanifest", "/icon.svg", "/apple-icon.png"]);
+/** What a browser or a search engine may read before the opening, besides the launch page itself. */
+const always = new Set(["/robots.txt", "/manifest.webmanifest", "/icon.svg", "/apple-icon.png"]);
 const FRESH = { "Cache-Control": "private, no-cache, no-store, max-age=0" };
 
 /**
@@ -27,6 +27,8 @@ export function proxy(request: NextRequest) {
 
   if (!open) {
     if (always.has(pathname)) return NextResponse.next();
+    // A browser that still has a worker, from before the closing or from another website at this address, gets one that removes itself.
+    if (pathname === "/sw.js") return NextResponse.rewrite(to("/sw-remove.js"));
     const headers = { ...FRESH, "X-Robots-Tag": "noindex, nofollow" };
     return pathname === "/" || (pathname === "/launch" && launch.preview) ? NextResponse.rewrite(to("/launch"), { headers }) : NextResponse.redirect(to("/"), { headers });
   }

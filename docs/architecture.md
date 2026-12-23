@@ -42,8 +42,7 @@ src/
 tests/            Rules for closed pages and settings. Run with npm test, no test package needed
 scripts/          Checks: check-content (launch gate), check-scale (ruler), check-seo (every page of a running site)
                   Builders: build-molecule, build-click-molecules, build-icons
-                  sw-remove, the emergency switch for the service worker
-public/sw.js      Service worker: visited pages open without a connection
+public/sw.js      Service worker: visited pages open without a connection. sw-remove.js takes it away again
 public/icons/     App icons
 public/images/    world.svg (Natural Earth outline, public domain), hero frames and stills
 public/data/      Crystal data for paracetamol and the click effects (Crystallography Open Database, CC0)

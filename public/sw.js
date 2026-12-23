@@ -1,5 +1,5 @@
 // Keeps visited pages working without a connection. Rules and reasons: docs/pwa-guidelines.md.
-// To remove it from every visitor's browser, publish scripts/sw-remove.js in its place.
+// To remove it from every visitor's browser, publish public/sw-remove.js in its place.
 const PAGES = "pages";
 const FILES = "files";
 const PICTURES = "pictures";
@@ -68,6 +68,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
       await Promise.all([self.clients.claim(), self.registration.navigationPreload?.enable()]);
+      // What the worker of an earlier website stored at this address.
+      const strange = (await caches.keys()).filter((name) => ![PAGES, FILES, PICTURES, OFFLINE].includes(name));
+      await Promise.all(strange.map((name) => caches.delete(name)));
       // The first page opened before this worker existed, so it is stored now.
       const open = await self.clients.matchAll({ type: "window" });
       const pages = new Set(open.map(({ url }) => new URL(url).pathname).filter((pathname) => pathname !== "/offline"));

@@ -73,7 +73,7 @@ The usual failure of a PWA is an old version that will not go away. The rules ag
 2. The worker file is served with `no-cache, no-store, must-revalidate` and registered with `updateViaCache: "none"`, so browsers always check for a new one.
 3. A new worker takes over at once. It keeps the previous release's files until the next release, so an open tab keeps working.
 4. No "new version available" message. There is nothing for the visitor to do.
-5. **An emergency switch.** Publishing a worker that deletes its stores and removes itself cleans every visitor's browser. The file is ready: copy `scripts/sw-remove.js` over `public/sw.js` and publish.
+5. **An emergency switch.** Publishing a worker that deletes its stores and removes itself cleans every visitor's browser. The file is ready: copy `public/sw-remove.js` over `public/sw.js` and publish. While the website is closed, `src/proxy.ts` sends it by itself, which also removes what the old GoDaddy page left behind.
 
 The worker runs only on the live site, not while developing.
 

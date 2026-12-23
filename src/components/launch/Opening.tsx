@@ -109,6 +109,9 @@ export function Opening({ at, date, ceremony, rehearsal }: Props) {
   const enter = (event: MouseEvent) => setLeaving(!(event.metaKey || event.ctrlKey || event.shiftKey));
 
   const counting = stage === "count" || stage === "held";
+  /** Without a date there is nothing to count or to hear: the page says that the website is being upgraded, and how to reach us. */
+  const timed = Boolean(date || left);
+  const number = opening.phone.replaceAll(" ", "");
   return (
     <main className={styles.scene} data-stage={stage} data-leaving={leaving || undefined}>
       <div className={styles.dawn} aria-hidden />
@@ -121,21 +124,31 @@ export function Opening({ at, date, ceremony, rehearsal }: Props) {
 
       <header className={`wrap ${styles.top}`}>
         <Logo className="h-9 w-auto shrink-0 md:h-13" />
-        <button type="button" onClick={toggle} aria-pressed={loud} className={styles.sound}>
-          {loud ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
-          {loud ? "Sound is on" : "Turn on sound"}
-        </button>
+        {timed && (
+          <button type="button" onClick={toggle} aria-pressed={loud} className={styles.sound}>
+            {loud ? <Volume2 className="size-5" aria-hidden /> : <VolumeX className="size-5" aria-hidden />}
+            {loud ? "Sound is on" : "Turn on sound"}
+          </button>
+        )}
       </header>
 
       {counting && (
         <>
           <div className={`wrap ${styles.words}`}>
-            <h1 className="opening max-w-[15ch]">{opening.title}</h1>
+            <h1 className="opening max-w-[15ch]">{timed ? opening.title : opening.upgrade}</h1>
             <p className="lead mt-5 max-w-md">{opening.text}</p>
           </div>
           <div className={`wrap ${styles.foot}`}>
-            <p className="lead font-semibold">{stage === "held" ? opening.held : (date ?? (left ? opening.rehearsal : opening.undated))}</p>
-            {(date || left) && (
+            <p className="lead font-semibold">{!timed ? opening.contact : stage === "held" ? opening.held : (date ?? opening.rehearsal)}</p>
+            {!timed && (
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a href={`tel:${number}`} className="btn btn-primary">{`${opening.call} ${opening.phone}`}</a>
+                <a href={`sms:${number}`} className="btn btn-line border-current">
+                  {opening.message}
+                </a>
+              </div>
+            )}
+            {timed && (
               <div role="timer" className={styles.clock}>
                 {opening.units.map((unit, i) => (
                   <div key={unit}>

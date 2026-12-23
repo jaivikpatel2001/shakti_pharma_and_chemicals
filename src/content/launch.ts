@@ -4,8 +4,12 @@ import { hero } from "./home";
 export const opening = {
   title: "Our new website opens soon.",
   text: hero.text,
-  /** Before a date is set. */
-  undated: "The opening date will be announced here.",
+  /** While no date is set, the page says this instead of counting. The number is real, given by the client. */
+  phone: "+91 97696 13591",
+  upgrade: "Our website is being upgraded.",
+  contact: "For any enquiry in the meantime, please call or message us.",
+  call: "Call",
+  message: "Send a message",
   /** Shown on staging when /launch?seconds=10 is opened and no date is set. */
   rehearsal: "A rehearsal of the opening.",
   units: ["days", "hours", "minutes", "seconds"],
