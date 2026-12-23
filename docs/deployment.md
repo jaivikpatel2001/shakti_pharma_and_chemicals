@@ -10,7 +10,7 @@
 
 Host: Vercel, project `shakti-pharma`. Code: GitHub, `jaivikpatel2001/shakti_pharma_and_chemicals`. Each Shakti website has its own project, settings and domain; neither can change the other.
 
-**State on 23 December 2026:** only `staging` is deployed, and it shows the launch page, because every page is closed. Nothing has been published from `main`. All three domains are added on Vercel, but their records are not at GoDaddy yet. Until then staging is at https://shaktipharma.vercel.app, and `NEXT_PUBLIC_SITE_URL` for Preview has that address. That address keeps working afterwards.
+**State on 23 December 2026:** only `staging` is deployed, and it shows the launch page, because every page is closed. Nothing has been published from `main`. https://staging.shakti-pharma.com works, with HTTPS. The old address https://shaktipharma.vercel.app keeps working, and `NEXT_PUBLIC_SITE_URL` for Preview still names it: change it to the new one on Vercel, which asks for a code by email. `shakti-pharma.com` and `www` are added on Vercel, but their records at GoDaddy still lead to the old page.
 
 ## How it updates
 
@@ -44,7 +44,7 @@ Vercel named these records on 23 December 2026. They go in at GoDaddy, under **D
 
 | When | Type | Name | Value |
 | --- | --- | --- | --- |
-| Now | `CNAME` | `staging` | `4da7a5e9d1442318.vercel-dns-017.com` |
+| Done | `CNAME` | `staging` | `4da7a5e9d1442318.vercel-dns-017.com` |
 | When the live website is published | `A` | `@` | `216.198.79.1`, in place of every `A` record that is there now |
 | When the live website is published | `CNAME` | `www` | `4da7a5e9d1442318.vercel-dns-017.com`, in place of the present one |
 

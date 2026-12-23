@@ -2,7 +2,7 @@
 
 Staging is the place where the client looks at the website before the public does.
 
-**Address:** https://shaktipharma.vercel.app, and https://staging.shakti-pharma.com once its record is at GoDaddy, see [deployment.md](deployment.md)
+**Address:** https://staging.shakti-pharma.com
 
 It always shows the newest version of the `staging` branch.
 
