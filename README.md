@@ -74,7 +74,7 @@ Pushing to `staging` updates the staging website by itself. Releasing and going 
 
 ## Documentation
 
-- [Client list](docs/client-details.md): every detail to replace, with a [Word copy](docs/client-details.docx) to send
+- [Client list](docs/client-details.md): every detail to replace, with a [Word copy](docs/Shakti-Pharma-client-details.docx) to send
 - [Prompts for the remaining 27 pictures](docs/remaining-image-prompts.md). **Start here to make the images**
 - [Homepage image prompts](docs/homepage-image-prompts.md), already made except image 9
 - [Asset generation guide](docs/asset-generation-guide.md), everything including the hero clips

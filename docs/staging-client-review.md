@@ -30,7 +30,7 @@ A password for staging needs the paid plan and an extra fee.
 3. What are the real email, phone, WhatsApp number and address?
 4. Which page should open next, and who sends its facts and photos?
 
-Send [the client list](client-details.docx) with it. It asks for every detail that is still a sample.
+Send [the client list](Shakti-Pharma-client-details.docx) with it. It asks for every detail that is still a sample.
 
 Ask for one list of comments per round. It is quicker for both sides.
 

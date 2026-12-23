@@ -23,7 +23,7 @@ Newest first. Times are India Standard Time. Add an entry after every significan
 - Every "[00]", "[Year]" and "to confirm" note is replaced by a made-up detail, so the site can be judged as a whole. Each one is marked with `sample()` in the code.
 - The small "Sample data" lines in the pages are gone. One note in the footer says it for the whole site.
 - `npm run check:content` lists every sample with its file and line.
-- [Client list](client-details.md) with 64 items, and a Word copy to send.
+- [Client list](client-details.md) with 68 details and 19 photographs, and a Word copy to send.
 
 **Decisions**
 - Certificates, email and telephone number are samples nobody can mistake for real ones or reach.
@@ -273,7 +273,7 @@ The client brief changed to a cinematic, scroll-driven homepage. This entry cove
 
 - [ ] Image 9, Intermediates
 - [ ] Download the two LottieFiles animations, see `animations.md`
-- [ ] Send [the client list](client-details.docx) and replace the samples: `npm run check:content` shows what is left
+- [ ] Send [the client list](Shakti-Pharma-client-details.docx) and replace the samples: `npm run check:content` shows what is left
 - [ ] A chemist's check of the product data in `src/content/catalogue.ts`
 - [ ] Sign-off on the draft sourcing, supply, manufacturing, quality and CSR text
 - [ ] Which materials the company makes itself and which it trades

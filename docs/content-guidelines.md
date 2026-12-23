@@ -32,7 +32,7 @@ Plain, exact and calm. Write for a purchasing or quality manager comparing suppl
 
 ## Needed from the company
 
-Send them [the client list](client-details.md), also as a [Word file](client-details.docx) they can type into. It has 64 items, each with the sample that stands on the site now.
+Send them [the client list](client-details.md), also as a [Word file](Shakti-Pharma-client-details.docx) they can type into. It has 68 details and 19 photographs to fill in, each detail with the sample that stands on the site now.
 
 ## Photographs
 
